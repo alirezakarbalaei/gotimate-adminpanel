@@ -33,6 +33,8 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["postcss", "npm:8.4.21"],\
             ["react", "npm:18.2.0"],\
             ["react-dom", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:18.2.0"],\
+            ["react-icons", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:4.8.0"],\
+            ["react-otp-input", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.0.0"],\
             ["tailwindcss", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.3.1"]\
           ],\
           "linkType": "SOFT"\
@@ -830,6 +832,8 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["postcss", "npm:8.4.21"],\
             ["react", "npm:18.2.0"],\
             ["react-dom", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:18.2.0"],\
+            ["react-icons", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:4.8.0"],\
+            ["react-otp-input", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.0.0"],\
             ["tailwindcss", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.3.1"]\
           ],\
           "linkType": "SOFT"\
@@ -1747,6 +1751,54 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           ],\
           "packagePeers": [\
             "@types/react",\
+            "react"\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["react-icons", [\
+        ["npm:4.8.0", {\
+          "packageLocation": "./.yarn/cache/react-icons-npm-4.8.0-aa5423cd6c-4dbba7ad98.zip/node_modules/react-icons/",\
+          "packageDependencies": [\
+            ["react-icons", "npm:4.8.0"]\
+          ],\
+          "linkType": "SOFT"\
+        }],\
+        ["virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:4.8.0", {\
+          "packageLocation": "./.yarn/__virtual__/react-icons-virtual-1b2e1c915f/0/cache/react-icons-npm-4.8.0-aa5423cd6c-4dbba7ad98.zip/node_modules/react-icons/",\
+          "packageDependencies": [\
+            ["react-icons", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:4.8.0"],\
+            ["@types/react", null],\
+            ["react", "npm:18.2.0"]\
+          ],\
+          "packagePeers": [\
+            "@types/react",\
+            "react"\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["react-otp-input", [\
+        ["npm:3.0.0", {\
+          "packageLocation": "./.yarn/cache/react-otp-input-npm-3.0.0-599d9eed78-629875bb87.zip/node_modules/react-otp-input/",\
+          "packageDependencies": [\
+            ["react-otp-input", "npm:3.0.0"]\
+          ],\
+          "linkType": "SOFT"\
+        }],\
+        ["virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.0.0", {\
+          "packageLocation": "./.yarn/__virtual__/react-otp-input-virtual-ff306454c8/0/cache/react-otp-input-npm-3.0.0-599d9eed78-629875bb87.zip/node_modules/react-otp-input/",\
+          "packageDependencies": [\
+            ["react-otp-input", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.0.0"],\
+            ["@types/react", null],\
+            ["@types/react-dom", null],\
+            ["react", "npm:18.2.0"],\
+            ["react-dom", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:18.2.0"]\
+          ],\
+          "packagePeers": [\
+            "@types/react-dom",\
+            "@types/react",\
+            "react-dom",\
             "react"\
           ],\
           "linkType": "HARD"\
