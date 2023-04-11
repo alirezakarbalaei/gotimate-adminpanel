@@ -12,7 +12,7 @@ const resetpassword = () => {
   const VerifyEmail = () =>  {
     return(
       <>
-      <div class="relative w-[90%] mx-auto py-4">
+      <div class="relative w-[100%] mx-auto py-4">
             <div
               class="
                     inline-flex

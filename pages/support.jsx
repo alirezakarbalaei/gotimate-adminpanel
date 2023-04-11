@@ -10,7 +10,7 @@ const support = () => {
         <p>Lorem ipsum dolor sit amet, consectetur or sit .</p>
         <div className="flex flex-col items-center justify-center gap-3" >
            
-        <div class="relative w-[90%]">
+        <div class="relative w-[100%]">
             <div
               class="
                     inline-flex
@@ -68,7 +68,7 @@ const support = () => {
           </div>
 
 
-          <div class="relative w-[90%]">
+          <div class="relative w-[100%]">
           <div
               class="
                     inline-flex
