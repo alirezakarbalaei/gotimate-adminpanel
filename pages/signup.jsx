@@ -1,6 +1,25 @@
 import Link from "next/link";
+import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
+import { useFormik } from 'formik'
+import {useState} from 'react'
 
 const signup = () => {
+  const [showPass, setShowPass] = useState(false)
+const handleShowPass = () => {
+  setShowPass(!showPass)
+}
+  const formik = useFormik({
+    initialValues : {
+      email:'',
+      firstname:'',
+      lastname:'',
+      password:'',
+      confirmpassword:'',
+      terms:''
+    }
+  })
+  console.log('formik values in signup: ', formik.values)
+
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
       <form className=" flex md:w-1/2 rounded-3xl overflow-hidden">
@@ -151,14 +170,17 @@ const signup = () => {
                     placeholder-gray-500
                     pl-10
                     pr-4
-                    rounded-2xl
+                    rounded-[6px]
                     border border-gray-400
                     h-[54px]
                     w-full
                     py-2
                     focus:outline-none focus:border-blue-400
                   "
-              placeholder="Enter your name"
+              placeholder="Enter your email"
+              value={formik.values.email}
+              onChange={formik.handleChange}
+
             />
           </div>
 
@@ -201,22 +223,24 @@ const signup = () => {
                 </svg>
               </div>
               <input
-                id="email"
-                type="email"
-                name="email"
+                id="firstname"
+                type="text"
+                name="firstname"
                 class="
                     text-sm
                     placeholder-gray-500
                     pl-10
                     pr-4
-                    rounded-2xl
+                    rounded-[6px]
                     border border-gray-400
                     h-[54px]
                     w-full
                     py-2
                     focus:outline-none focus:border-blue-400
                   "
-                placeholder="Enter your name"
+                placeholder="First name"
+                value={formik.values.firstname}
+                onChange={formik.handleChange}
               />
             </div>
 
@@ -258,27 +282,30 @@ const signup = () => {
                 </svg>
               </div>
               <input
-                id="email"
-                type="email"
-                name="email"
+                id="lastname"
+                type="text"
+                name="lastname"
                 class="
                     text-sm
                     placeholder-gray-500
                     pl-10
                     pr-4
-                    rounded-2xl
+                    rounded-[6px]
                     border border-gray-400
                     h-[54px]
                     w-full
                     py-2
                     focus:outline-none focus:border-blue-400
                   "
-                placeholder="Enter your name"
+                placeholder="Last name"
+                value={formik.values.lastname}
+                onChange={formik.handleChange}
               />
             </div>
           </div>
 
           <div class="relative w-[90%]">
+            {/* left input icon */}
             <div
               class="
                     inline-flex
@@ -316,23 +343,122 @@ const signup = () => {
               </svg>
             </div>
             <input
-              id="email"
-              type="email"
-              name="email"
+              id="password"
+              type={showPass ? 'text' : 'password'}
+              name="password"
               class="
                     text-sm
                     placeholder-gray-500
                     pl-10
                     pr-4
-                    rounded-2xl
+                    rounded-[6px]
                     border border-gray-400
                     h-[54px]
                     w-full
                     py-2
                     focus:outline-none focus:border-blue-400
                   "
-              placeholder="Enter your name"
+              placeholder="Enter your password"
+              value={formik.values.password}
+              onChange={formik.handleChange}
             />
+          {/* right input icon */}
+          <div
+          onClick={() => handleShowPass()}
+              class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    right-0
+                    top-0
+                    h-full
+                    w-10
+                    text-2xl
+                    text-gray-400
+                    cursor-pointer
+                  "
+            >
+          {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+            </div>
+          </div>
+          <div class="relative w-[90%]">
+            {/* left input icon */}
+            <div
+              class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    left-0
+                    top-0
+                    h-full
+                    w-10
+                    text-gray-400
+                  "
+            >
+              <svg
+                width="21"
+                height="20"
+                viewBox="0 0 21 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g opacity="0.8">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M4.66675 9.99992C4.20651 9.99992 3.83341 10.373 3.83341 10.8333V16.6666C3.83341 17.1268 4.20651 17.4999 4.66675 17.4999H16.3334C16.7936 17.4999 17.1667 17.1268 17.1667 16.6666V10.8333C17.1667 10.373 16.7936 9.99992 16.3334 9.99992H4.66675ZM2.16675 10.8333C2.16675 9.45254 3.28604 8.33325 4.66675 8.33325H16.3334C17.7141 8.33325 18.8334 9.45254 18.8334 10.8333V16.6666C18.8334 18.0473 17.7141 19.1666 16.3334 19.1666H4.66675C3.28604 19.1666 2.16675 18.0473 2.16675 16.6666V10.8333Z"
+                    fill="#637381"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10.5 2.49992C9.61595 2.49992 8.7681 2.85111 8.14298 3.47623C7.51786 4.10135 7.16667 4.9492 7.16667 5.83325V9.16659C7.16667 9.62682 6.79357 9.99992 6.33333 9.99992C5.8731 9.99992 5.5 9.62682 5.5 9.16659V5.83325C5.5 4.50717 6.02678 3.2354 6.96447 2.29772C7.90215 1.36004 9.17392 0.833252 10.5 0.833252C11.8261 0.833252 13.0979 1.36004 14.0355 2.29772C14.9732 3.2354 15.5 4.50717 15.5 5.83325V9.16659C15.5 9.62682 15.1269 9.99992 14.6667 9.99992C14.2064 9.99992 13.8333 9.62682 13.8333 9.16659V5.83325C13.8333 4.9492 13.4821 4.10135 12.857 3.47623C12.2319 2.85111 11.3841 2.49992 10.5 2.49992Z"
+                    fill="#637381"
+                  />
+                </g>
+              </svg>
+            </div>
+            <input
+              id="confirmpassword"
+              type={showPass ? 'text' : 'password'}
+              name="confirmpassword"
+              class="
+                    text-sm
+                    placeholder-gray-500
+                    pl-10
+                    pr-4
+                    rounded-[6px]
+                    border border-gray-400
+                    h-[54px]
+                    w-full
+                    py-2
+                    focus:outline-none focus:border-blue-400
+                  "
+              placeholder="Retype your password"
+              value={formik.values.confirmpassword}
+              onChange={formik.handleChange}
+            />
+          {/* right input icon */}
+          <div
+          onClick={() => handleShowPass()}
+              class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    right-0
+                    top-0
+                    h-full
+                    w-10
+                    text-2xl
+                    text-gray-400
+                    cursor-pointer
+                  "
+            >
+          {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+            </div>
           </div>
           <div className="relative w-[90%]">
             <div className="flex items-center gap-2">
@@ -340,11 +466,12 @@ const signup = () => {
                 type="checkbox"
                 name="terms"
                 value="checked"
+                onChange={formik.handleChange}
                 className="h-[54px] w-5 text-teal-500 border-2  background-gray-500 focus:border-teal-500 focus:ring-teal-500"
               />
               <p className="text-sm font-latoBold text-gray-500">
                 I have read and agree to the all of{" "}
-                <span className="text-green-500">Terms and Conditions</span>
+                <span className="text-gotimate">Terms and Conditions</span>
               </p>
             </div>
           </div>
