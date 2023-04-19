@@ -15,8 +15,16 @@ body {
     text-decoration: none;
   }
   
-  .acc_background {
-    @apply bg-[url('/acc-background.png')] bg-cover
+
+
+  @media only screen and (min-width: 728px) {
+
+    .acc_background {
+      @apply bg-[url('/acc-background.png')] bg-cover
+    }
+    .hero-partial {
+      background-color: rgba(0, 0, 0, 0.636);
+    }
   }
 
   .step-item {
@@ -48,3 +56,5 @@ body {
   .active:not(:first-child):before {
     @apply border-[#05697E];
   }
+
+ 

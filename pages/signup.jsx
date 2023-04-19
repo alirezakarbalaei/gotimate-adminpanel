@@ -1,29 +1,59 @@
 import Link from "next/link";
-import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
-import { useFormik } from 'formik'
-import {useState} from 'react'
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { useFormik } from "formik";
+import { useState } from "react";
+import * as Yup from "yup";
+import { MdOutlineErrorOutline } from "react-icons/md";
 
 const signup = () => {
-  const [showPass, setShowPass] = useState(false)
-const handleShowPass = () => {
-  setShowPass(!showPass)
-}
+  const [showPass, setShowPass] = useState(false);
+  const handleShowPass = () => {
+    setShowPass(!showPass);
+  };
   const formik = useFormik({
-    initialValues : {
-      email:'',
-      firstname:'',
-      lastname:'',
-      password:'',
-      confirmpassword:'',
-      terms:''
-    }
-  })
-  console.log('formik values in signup: ', formik.values)
+    initialValues: {
+      email: "",
+      firstname: "",
+      lastname: "",
+      password: "",
+      confirmpassword: "",
+      terms: "",
+    },
+    //form validation
+    validationSchema: Yup.object({
+      email: Yup.string()
+        .email("Invalid email address.")
+        .required("Emaill is required."),
+      firstname: Yup.string()
+        .max(20, "less than 20 character")
+        .required("firstname is required."),
+      lastname: Yup.string()
+        .max(20, "less than 20 character")
+        .required("lastname is required."),
+      password: Yup.string()
+        .required("Please Enter your password")
+        .matches(
+          "([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+",
+          "Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character"
+        ),
+      confirmpassword: Yup.string()
+        .required()
+        .oneOf([Yup.ref("password"), null], "Passwords must match"),
+      terms: Yup.array().required("Terms of service must be checked! "),
+    }),
+    // submit form
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
 
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
-      <form className=" flex md:w-1/2 rounded-3xl overflow-hidden">
-        <section className="w-full hidden md:flex flex-col items-center justify-center bg-[#05697E] p-7">
+      <form
+        onSubmit={formik.handleSubmit}
+        className=" flex w-[80%] md:w-1/3 rounded-[20px] overflow-hidden"
+      >
+        {/* <section className="w-full hidden md:flex flex-col items-center justify-center bg-[#05697E] p-7">
           <svg
             width="197"
             height="41"
@@ -32,14 +62,14 @@ const handleShowPass = () => {
             xmlns="http://www.w3.org/2000/svg"
           >
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M20.2972 7.03359C20.2972 7.90829 19.585 8.60651 18.7181 8.72279C16.9288 8.96279 15.2105 9.60857 13.698 10.6192C11.7446 11.9244 10.2221 13.7796 9.32307 15.95C8.42403 18.1205 8.1888 20.5089 8.64712 22.813C9.10545 25.1172 10.2368 27.2337 11.898 28.8949C13.5592 30.5561 15.6757 31.6874 17.9799 32.1458C20.284 32.6041 22.6724 32.3689 24.8428 31.4698C27.0133 30.5708 28.8685 29.0483 30.1737 27.0949C31.1843 25.5824 31.8301 23.864 32.0701 22.0748C32.1864 21.2079 32.8846 20.4957 33.7593 20.4957H38.5106C39.3853 20.4957 40.101 21.2059 40.0311 22.0778C39.7619 25.4357 38.6392 28.679 36.758 31.4944C34.5826 34.75 31.4907 37.2875 27.8733 38.7859C24.2558 40.2843 20.2752 40.6764 16.435 39.9125C12.5947 39.1486 9.06716 37.2631 6.29847 34.4944C3.52978 31.7257 1.64429 28.1982 0.880406 24.3579C0.116528 20.5176 0.508578 16.5371 2.00698 12.9196C3.50538 9.30216 6.04284 6.21026 9.29847 4.03492C12.1139 2.15369 15.3571 1.031 18.7151 0.761801C19.5869 0.691904 20.2972 1.40757 20.2972 2.28227V7.03359Z"
               fill="white"
             />
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M32.1794 8.61382H27.1193C26.246 8.61382 25.5381 7.90587 25.5381 7.03256V2.28878C25.5381 1.41547 26.246 0.70752 27.1193 0.70752H38.5044C39.3777 0.70752 40.0857 1.41547 40.0857 2.28878V13.6739C40.0857 14.5472 39.3777 15.2551 38.5044 15.2551H33.7606C32.8873 15.2551 32.1794 14.5472 32.1794 13.6739V8.61382Z"
               fill="url(#paint0_linear_93_3958)"
             />
@@ -97,7 +127,7 @@ const handleShowPass = () => {
           </p>
           <button
             type="button"
-            class="w-[162px] h-[57px] text-white flex items-center gap-3  hover:text-gray-800 transition-all  font-medium rounded-lg text-md px-4 py-2 text-center mr-3 md:mr-0 dark:bg-cyan-600 dark:hover:bg-cyan-700 dark:focus:ring-cyan-800"
+            className="w-[162px] h-[57px] text-white flex items-center gap-3  hover:text-gray-800 transition-all  font-medium rounded-lg text-md px-4 py-2 text-center mr-3 md:mr-0 dark:bg-cyan-600 dark:hover:bg-cyan-700 dark:focus:ring-cyan-800"
           >
             Back to home
             <svg
@@ -116,78 +146,21 @@ const handleShowPass = () => {
               />
             </svg>
           </button>
-        </section>
+        </section> */}
 
-        <section className="w-full flex flex-col items-center gap-5 bg-white py-5 ">
-          <div className="flex flex-col items-start gap-3 w-[90%]">
-          <h1 className="text-3xl font-bold ">Create An Account</h1>
-          <p>Lorem ipsum dolor sit amet, consectetur or sit .</p>
+        <section className="w-full flex flex-col items-center gap-4 p-4 bg-white ">
+          <div className="flex flex-col items-start w-[90%]">
+            <h1 className="text-md text-darkgot font-bold ">Create An Account</h1>
+            <p className="text-dimgot text-sm ">
+              Lorem ipsum dolor sit amet, consectetur or sitdfsgvs fuigh  rg erg eghe hgerg h .
+            </p>
           </div>
 
-          <div class="relative w-[90%]">
-            <div
-              class="
-                    inline-flex
-                    items-center
-                    justify-center
-                    absolute
-                    left-0
-                    top-0
-                    h-full
-                    w-10
-                    text-gray-400
-                  "
-            >
-              <svg
-                width="21"
-                height="20"
-                viewBox="0 0 21 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g opacity="0.8">
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
-                    fill="#637381"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
-                    fill="#637381"
-                  />
-                </g>
-              </svg>
-            </div>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              class="
-                    text-sm
-                    placeholder-gray-500
-                    pl-10
-                    pr-4
-                    rounded-[6px]
-                    border border-gray-400
-                    h-[54px]
-                    w-full
-                    py-2
-                    focus:outline-none focus:border-blue-400
-                  "
-              placeholder="Enter your email"
-              value={formik.values.email}
-              onChange={formik.handleChange}
-
-            />
-          </div>
 
           <div className="flex gap-3 w-[90%]">
-            <div class="relative w-auto">
+            <div className="relative w-auto">
               <div
-                class="
+                className="
                     inline-flex
                     items-center
                     justify-center
@@ -200,22 +173,22 @@ const handleShowPass = () => {
                   "
               >
                 <svg
-                  width="21"
-                  height="20"
+                  width="18"
+                  height="18"
                   viewBox="0 0 21 20"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <g opacity="0.8">
                     <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
                       d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
                       fill="#637381"
                     />
                     <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
                       d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
                       fill="#637381"
                     />
@@ -226,27 +199,57 @@ const handleShowPass = () => {
                 id="firstname"
                 type="text"
                 name="firstname"
-                class="
-                    text-sm
-                    placeholder-gray-500
-                    pl-10
-                    pr-4
-                    rounded-[6px]
-                    border border-gray-400
-                    h-[54px]
-                    w-full
-                    py-2
-                    focus:outline-none focus:border-blue-400
-                  "
+                className={`text-[14px] placeholder-gray-500
+                pl-10
+                pr-4
+                rounded-[6px]
+                border border-gray-400
+                w-full
+                h-[40px]
+                py-2
+                focus:outline-none focus:border-blue-400
+                ${
+                  formik.touched.firstname &&
+                  formik.errors.firstname &&
+                  "border-red-500"
+                }
+              `}
                 placeholder="First name"
                 value={formik.values.firstname}
                 onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
+              {/* right input icon */}
+              <div
+                className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    right-0
+                    top-0
+                    h-full
+                    w-10
+                    text-lg
+                    text-gray-400
+                    cursor-pointer
+                  "
+              >
+                {formik.touched.firstname && formik.errors.firstname && (
+                  <MdOutlineErrorOutline className="text-red-500" />
+                )}
+              </div>
+              {/* text error place */}
+              {formik.touched.firstname && formik.errors.firstname && (
+                <span className="absolute left-0 bottom-[-17px] text-sm text-red-500">
+                  {formik.errors.firstname}
+                </span>
+              )}
             </div>
 
-            <div class="relative w-auto">
+            <div className="relative w-auto">
               <div
-                class="
+                className="
                     inline-flex
                     items-center
                     justify-center
@@ -259,22 +262,22 @@ const handleShowPass = () => {
                   "
               >
                 <svg
-                  width="21"
-                  height="20"
+                  width="18"
+                  height="18"
                   viewBox="0 0 21 20"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <g opacity="0.8">
                     <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
                       d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
                       fill="#637381"
                     />
                     <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
                       d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
                       fill="#637381"
                     />
@@ -285,29 +288,58 @@ const handleShowPass = () => {
                 id="lastname"
                 type="text"
                 name="lastname"
-                class="
-                    text-sm
-                    placeholder-gray-500
-                    pl-10
-                    pr-4
-                    rounded-[6px]
-                    border border-gray-400
-                    h-[54px]
-                    w-full
-                    py-2
-                    focus:outline-none focus:border-blue-400
-                  "
+                className={`text-[14px] placeholder-gray-500
+                pl-10
+                pr-4
+                rounded-[6px]
+                border border-gray-400
+                w-full
+                h-[40px]
+                py-2
+                focus:outline-none focus:border-blue-400
+                ${
+                  formik.touched.lastname &&
+                  formik.errors.lastname &&
+                  "border-red-500"
+                }
+              `}
                 placeholder="Last name"
                 value={formik.values.lastname}
                 onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
+              {/* right input icon */}
+              <div
+                className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    right-0
+                    top-0
+                    h-full
+                    w-10
+                    text-lg
+                    text-gray-400
+                    cursor-pointer
+                  "
+              >
+                {formik.touched.lastname && formik.errors.lastname && (
+                  <MdOutlineErrorOutline className="text-red-500" />
+                )}
+              </div>
+              {/* text error place */}
+              {formik.touched.lastname && formik.errors.lastname && (
+                <span className="absolute left-0 bottom-[-17px] text-sm text-red-500">
+                  {formik.errors.lastname}
+                </span>
+              )}
             </div>
           </div>
 
-          <div class="relative w-[90%]">
-            {/* left input icon */}
+          <div className="relative w-[90%]">
             <div
-              class="
+              className="
                     inline-flex
                     items-center
                     justify-center
@@ -320,22 +352,110 @@ const handleShowPass = () => {
                   "
             >
               <svg
-                width="21"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 21 20"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <g opacity="0.8">
                   <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
+                    fill="#637381"
+                  />
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
+                    fill="#637381"
+                  />
+                </g>
+              </svg>
+            </div>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              className={`text-[14px] placeholder-gray-500
+              pl-10
+              pr-4
+              rounded-[6px]
+              border border-gray-400
+              w-full
+              h-[40px]
+              py-2
+              focus:outline-none focus:border-blue-400
+              ${formik.touched.email && formik.errors.email && "border-red-500"}
+            `}
+              placeholder="Enter your email"
+              value={formik.values.email}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
+            {/* right input icon */}
+            <div
+              className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    right-0
+                    top-0
+                    h-full
+                    w-10
+                    text-lg
+                    text-gray-400
+                    cursor-pointer
+                  "
+            >
+              {formik.touched.email && formik.errors.email && (
+                <MdOutlineErrorOutline className="text-red-500" />
+              )}
+            </div>
+            {/* text error place */}
+            {formik.touched.email && formik.errors.email && (
+              <span className="absolute left-0 bottom-[-17px] text-sm text-red-500">
+                {formik.errors.email}
+              </span>
+            )}
+          </div>
+      
+
+
+          <div className="relative w-[90%]">
+            {/* left input icon */}
+            <div
+              className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    absolute
+                    left-0
+                    top-0
+                    h-full
+                    w-10
+                    text-gray-400
+                  "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 21 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g opacity="0.8">
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M4.66675 9.99992C4.20651 9.99992 3.83341 10.373 3.83341 10.8333V16.6666C3.83341 17.1268 4.20651 17.4999 4.66675 17.4999H16.3334C16.7936 17.4999 17.1667 17.1268 17.1667 16.6666V10.8333C17.1667 10.373 16.7936 9.99992 16.3334 9.99992H4.66675ZM2.16675 10.8333C2.16675 9.45254 3.28604 8.33325 4.66675 8.33325H16.3334C17.7141 8.33325 18.8334 9.45254 18.8334 10.8333V16.6666C18.8334 18.0473 17.7141 19.1666 16.3334 19.1666H4.66675C3.28604 19.1666 2.16675 18.0473 2.16675 16.6666V10.8333Z"
                     fill="#637381"
                   />
                   <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M10.5 2.49992C9.61595 2.49992 8.7681 2.85111 8.14298 3.47623C7.51786 4.10135 7.16667 4.9492 7.16667 5.83325V9.16659C7.16667 9.62682 6.79357 9.99992 6.33333 9.99992C5.8731 9.99992 5.5 9.62682 5.5 9.16659V5.83325C5.5 4.50717 6.02678 3.2354 6.96447 2.29772C7.90215 1.36004 9.17392 0.833252 10.5 0.833252C11.8261 0.833252 13.0979 1.36004 14.0355 2.29772C14.9732 3.2354 15.5 4.50717 15.5 5.83325V9.16659C15.5 9.62682 15.1269 9.99992 14.6667 9.99992C14.2064 9.99992 13.8333 9.62682 13.8333 9.16659V5.83325C13.8333 4.9492 13.4821 4.10135 12.857 3.47623C12.2319 2.85111 11.3841 2.49992 10.5 2.49992Z"
                     fill="#637381"
                   />
@@ -344,28 +464,32 @@ const handleShowPass = () => {
             </div>
             <input
               id="password"
-              type={showPass ? 'text' : 'password'}
+              type={showPass ? "text" : "password"}
               name="password"
-              class="
-                    text-sm
-                    placeholder-gray-500
-                    pl-10
-                    pr-4
-                    rounded-[6px]
-                    border border-gray-400
-                    h-[54px]
-                    w-full
-                    py-2
-                    focus:outline-none focus:border-blue-400
-                  "
+              className={`text-[14px] placeholder-gray-500
+              pl-10
+              pr-4
+              rounded-[6px]
+              border border-gray-400
+              w-full
+              h-[40px]
+              py-2
+              focus:outline-none focus:border-blue-400
+              ${
+                formik.touched.password &&
+                formik.errors.password &&
+                "border-red-500"
+              }
+            `}
               placeholder="Enter your password"
               value={formik.values.password}
               onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-          {/* right input icon */}
-          <div
-          onClick={() => handleShowPass()}
-              class="
+            {/* right input icon */}
+            <div
+              onClick={() => handleShowPass()}
+              className={`
                     inline-flex
                     items-center
                     justify-center
@@ -374,18 +498,27 @@ const handleShowPass = () => {
                     top-0
                     h-full
                     w-10
-                    text-2xl
+                    text-[14px]
                     text-gray-400
                     cursor-pointer
-                  "
+                    ${formik.touched.password && formik.errors.password && 'text-red-500'}
+                  `}
             >
-          {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+              {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
             </div>
+               {/* text error place */}
+               {formik.touched.password && formik.errors.password && (
+                <span className="absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500">
+                  {formik.errors.password}
+                </span>
+              )}
           </div>
-          <div class="relative w-[90%]">
+
+          
+          <div className="relative w-[90%]">
             {/* left input icon */}
             <div
-              class="
+              className="
                     inline-flex
                     items-center
                     justify-center
@@ -398,22 +531,22 @@ const handleShowPass = () => {
                   "
             >
               <svg
-                width="21"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 21 20"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <g opacity="0.8">
                   <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M4.66675 9.99992C4.20651 9.99992 3.83341 10.373 3.83341 10.8333V16.6666C3.83341 17.1268 4.20651 17.4999 4.66675 17.4999H16.3334C16.7936 17.4999 17.1667 17.1268 17.1667 16.6666V10.8333C17.1667 10.373 16.7936 9.99992 16.3334 9.99992H4.66675ZM2.16675 10.8333C2.16675 9.45254 3.28604 8.33325 4.66675 8.33325H16.3334C17.7141 8.33325 18.8334 9.45254 18.8334 10.8333V16.6666C18.8334 18.0473 17.7141 19.1666 16.3334 19.1666H4.66675C3.28604 19.1666 2.16675 18.0473 2.16675 16.6666V10.8333Z"
                     fill="#637381"
                   />
                   <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M10.5 2.49992C9.61595 2.49992 8.7681 2.85111 8.14298 3.47623C7.51786 4.10135 7.16667 4.9492 7.16667 5.83325V9.16659C7.16667 9.62682 6.79357 9.99992 6.33333 9.99992C5.8731 9.99992 5.5 9.62682 5.5 9.16659V5.83325C5.5 4.50717 6.02678 3.2354 6.96447 2.29772C7.90215 1.36004 9.17392 0.833252 10.5 0.833252C11.8261 0.833252 13.0979 1.36004 14.0355 2.29772C14.9732 3.2354 15.5 4.50717 15.5 5.83325V9.16659C15.5 9.62682 15.1269 9.99992 14.6667 9.99992C14.2064 9.99992 13.8333 9.62682 13.8333 9.16659V5.83325C13.8333 4.9492 13.4821 4.10135 12.857 3.47623C12.2319 2.85111 11.3841 2.49992 10.5 2.49992Z"
                     fill="#637381"
                   />
@@ -422,28 +555,32 @@ const handleShowPass = () => {
             </div>
             <input
               id="confirmpassword"
-              type={showPass ? 'text' : 'password'}
+              type={showPass ? "text" : "password"}
               name="confirmpassword"
-              class="
-                    text-sm
-                    placeholder-gray-500
-                    pl-10
-                    pr-4
-                    rounded-[6px]
-                    border border-gray-400
-                    h-[54px]
-                    w-full
-                    py-2
-                    focus:outline-none focus:border-blue-400
-                  "
+              className={`text-[14px] placeholder-gray-500
+              pl-10
+              pr-4
+              rounded-[6px]
+              border border-gray-400
+              w-full
+              h-[40px]
+              py-2
+              focus:outline-none focus:border-blue-400
+              ${
+                formik.touched.confirmpassword &&
+                formik.errors.confirmpassword &&
+                "border-red-500"
+              }
+            `}
               placeholder="Retype your password"
               value={formik.values.confirmpassword}
               onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-          {/* right input icon */}
-          <div
-          onClick={() => handleShowPass()}
-              class="
+            {/* right input icon */}
+            <div
+              onClick={() => handleShowPass()}
+              className={`
                     inline-flex
                     items-center
                     justify-center
@@ -452,14 +589,23 @@ const handleShowPass = () => {
                     top-0
                     h-full
                     w-10
-                    text-2xl
+                    text-[14px]
                     text-gray-400
                     cursor-pointer
-                  "
+                    ${formik.touched.confirmpassword && formik.errors.confirmpassword && 'text-red-500'}
+                  `}
             >
-          {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+              {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
             </div>
+               {/* text error place */}
+               {formik.touched.confirmpassword && formik.errors.confirmpassword && (
+                <span className="absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500">
+                  {formik.errors.confirmpassword}
+                </span>
+              )}
           </div>
+
+
           <div className="relative w-[90%]">
             <div className="flex items-center gap-2">
               <input
@@ -467,44 +613,29 @@ const handleShowPass = () => {
                 name="terms"
                 value="checked"
                 onChange={formik.handleChange}
-                className="h-[54px] w-5 text-teal-500 border-2  background-gray-500 focus:border-teal-500 focus:ring-teal-500"
+                onBlur={formik.handleBlur}
+                className={`h-[40px] w-5 text-teal-500 border-2 ${formik.touched.terms && formik.errors.terms && 'text-red-500'}  background-gray-500 focus:border-teal-500 focus:ring-teal-500`}
               />
-              <p className="text-sm font-latoBold text-gray-500">
+              <p className={`text-sm font-latoBold text-gray-500 ${formik.touched.terms && formik.errors.terms && 'border-red-500'}`}>
                 I have read and agree to the all of{" "}
-                <span className="text-gotimate">Terms and Conditions</span>
+                <Link href='/comingsoon' className="text-gotimate">Terms and Conditions</Link>
               </p>
             </div>
           </div>
 
-          <div class="flex w-[90%]">
+          <div className="flex w-[90%]">
             <button
               type="submit"
-              class="w-[90%] flex justify-center items-center gap-1 bg-[#05697E] transition-all hover:bg-gray-300 text-white hover:text-gray-800 h-[54px] rounded-md mx-auto"
+              className="w-full flex justify-center items-center gap-1 bg-gotimate transition-all hover:bg-darkgot text-white h-[40px] rounded-md mx-auto"
             >
-              <span class="mr-2 uppercase">Sign up</span>
-              <span>
-                <svg
-                  width="16"
-                  height="15"
-                  viewBox="0 0 16 15"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M6.125 3.125L10.5 7.5L6.125 11.875"
-                    stroke="#FAFAFA"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
+              Sign up
+           
             </button>
           </div>
 
-          <div className="flex gap-2 my-2">
+          <div className="flex text-[14px] text-darkgot gap-2">
             Already signed up?
-            <Link className=" text-teal-800" href="/login">
+            <Link className=" text-gotimate hover:text-darkgot " href="/">
               Login now
             </Link>
           </div>

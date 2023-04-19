@@ -41,7 +41,7 @@ const index = () => {
         </div>
          <button
               type="submit"
-              class="w-[90%] flex justify-center items-center gap-1 bg-[#05697E] transition-all hover:bg-gray-300 text-white hover:text-gray-800 h-[54px] rounded-md mx-auto my-3 "
+              className="w-[90%] flex justify-center items-center gap-1 bg-[#05697E] transition-all hover:bg-gray-300 text-white hover:text-gray-800 h-[54px] rounded-md mx-auto my-3 "
             >
              Submit
           
@@ -54,9 +54,9 @@ const index = () => {
         <h1 className='text-3xl font-bold ' >Email Verification</h1>
         <p>Lorem ipsum dolor sit amet, consectetur or sit .</p>
         <div className="flex flex-col items-center justify-center gap-3" >
-        <div class="relative w-[100%]">
+        <div className="relative w-[100%]">
             <div
-              class="
+              className="
                     inline-flex
                     items-center
                     justify-center
@@ -77,14 +77,14 @@ const index = () => {
               >
                 <g opacity="0.8">
                   <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
                     fill="#637381"
                   />
                   <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
                     d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
                     fill="#637381"
                   />
@@ -95,7 +95,7 @@ const index = () => {
               id="email"
               type="email"
               name="email"
-              class="
+              className="
                     text-sm
                     placeholder-gray-500
                     pl-10
@@ -117,7 +117,7 @@ const index = () => {
          <button
          onClick={() => setChangeCp(true)}
               type="submit"
-              class="w-[90%] flex justify-center items-center gap-1 bg-[#05697E] transition-all hover:bg-gray-300 text-white hover:text-gray-800 h-[54px] rounded-md mx-auto my-3 "
+              className="w-[90%] flex justify-center items-center gap-1 bg-[#05697E] transition-all hover:bg-gray-300 text-white hover:text-gray-800 h-[54px] rounded-md mx-auto my-3 "
             >
              Send Code
              <span>
