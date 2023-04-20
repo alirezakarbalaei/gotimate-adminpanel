@@ -1,5 +1,6 @@
 import {useState,useEffect} from 'react'
-
+import { useTranslation } from 'react-i18next'
+import { useRouter } from 'next/router' 
 import Link from "next/link";
 import { useFormik } from 'formik'
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
@@ -9,8 +10,10 @@ import { useAxios } from '@/hooks/useAxios';
 
 
 const login = () => {
+  const router = useRouter()
+  const { t } = useTranslation()
 const [showPass, setShowPass] = useState(false)
-const {data, isLoading, isError, postData} = useAxios()
+const {data, isLoading, isError, authFetch} = useAxios()
 
 const handleShowPass = () => {
   setShowPass(!showPass)
@@ -19,7 +22,7 @@ const handleShowPass = () => {
     initialValues : {
       email:'',
       password:'',
-      twoFA_token:false
+      twoFA_token:true
     },
     // validate form
     validationSchema:Yup.object({
@@ -29,15 +32,16 @@ const handleShowPass = () => {
     ,
     // submit form
     onSubmit : (values) => {
-   postData('https://gotimate.com/api/users/login',values)
+      authFetch('https://gotimate.com/api/users/login', values, 'login')
   }
 })
 
 
 useEffect(() => {
-  if(data){
-    console.log('returned data from login ', data)
-  }
+  // if(data){
+  //   console.log('returned data from login ', data)
+  // }
+
   
 },[data])
 
@@ -129,9 +133,12 @@ useEffect(() => {
           </button>
         </section> */}
 
-        <section className="w-full flex flex-col items-center gap-4 p-4 md:bg-white">
+        <section className="w-full flex flex-col items-center gap-4 p-4 bg-white">
           <div className="flex flex-col items-start w-[90%]" >
           <h1 className="text-md text-darkgot font-bold">Login To Account</h1>
+          {/* <h1 className="text-md text-darkgot font-bold">{t("hello")}</h1>
+          <h1 className="text-md text-darkgot font-bold">{t("bye")}</h1> */}
+
           <p className='text-[14px] text-dimgot' >Lorem ipsum dolor sit amet, consectetur or sit dsafgfdagv fsuigh sf gfagio f go adsf .</p>
           </div>
 

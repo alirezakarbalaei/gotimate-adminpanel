@@ -32,10 +32,13 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["axios", "npm:1.3.5"],\
             ["formik", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:2.2.9"],\
             ["http-proxy-middleware", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:2.0.6"],\
+            ["i18next", "npm:22.4.14"],\
+            ["i18next-browser-languagedetector", "npm:7.0.1"],\
             ["next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:13.3.0"],\
             ["postcss", "npm:8.4.21"],\
             ["react", "npm:18.2.0"],\
             ["react-dom", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:18.2.0"],\
+            ["react-i18next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:12.2.0"],\
             ["react-icons", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:4.8.0"],\
             ["react-otp-input", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.0.0"],\
             ["sweetalert2", "npm:11.7.3"],\
@@ -43,6 +46,16 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["yup", "npm:1.1.1"]\
           ],\
           "linkType": "SOFT"\
+        }]\
+      ]],\
+      ["@babel/runtime", [\
+        ["npm:7.21.0", {\
+          "packageLocation": "./.yarn/cache/@babel-runtime-npm-7.21.0-c4ef698c89-7b33e25bfa.zip/node_modules/@babel/runtime/",\
+          "packageDependencies": [\
+            ["@babel/runtime", "npm:7.21.0"],\
+            ["regenerator-runtime", "npm:0.13.11"]\
+          ],\
+          "linkType": "HARD"\
         }]\
       ]],\
       ["@gar/promisify", [\
@@ -976,10 +989,13 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["axios", "npm:1.3.5"],\
             ["formik", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:2.2.9"],\
             ["http-proxy-middleware", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:2.0.6"],\
+            ["i18next", "npm:22.4.14"],\
+            ["i18next-browser-languagedetector", "npm:7.0.1"],\
             ["next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:13.3.0"],\
             ["postcss", "npm:8.4.21"],\
             ["react", "npm:18.2.0"],\
             ["react-dom", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:18.2.0"],\
+            ["react-i18next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:12.2.0"],\
             ["react-icons", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:4.8.0"],\
             ["react-otp-input", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:3.0.0"],\
             ["sweetalert2", "npm:11.7.3"],\
@@ -1023,6 +1039,16 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           "packageDependencies": [\
             ["hoist-non-react-statics", "npm:3.3.2"],\
             ["react-is", "npm:16.13.1"]\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["html-parse-stringify", [\
+        ["npm:3.0.1", {\
+          "packageLocation": "./.yarn/cache/html-parse-stringify-npm-3.0.1-5762cd4b01-334fdebd4b.zip/node_modules/html-parse-stringify/",\
+          "packageDependencies": [\
+            ["html-parse-stringify", "npm:3.0.1"],\
+            ["void-elements", "npm:3.1.0"]\
           ],\
           "linkType": "HARD"\
         }]\
@@ -1102,6 +1128,26 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           "packageDependencies": [\
             ["humanize-ms", "npm:1.2.1"],\
             ["ms", "npm:2.1.3"]\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["i18next", [\
+        ["npm:22.4.14", {\
+          "packageLocation": "./.yarn/cache/i18next-npm-22.4.14-8bda14d88b-963b70c7e1.zip/node_modules/i18next/",\
+          "packageDependencies": [\
+            ["i18next", "npm:22.4.14"],\
+            ["@babel/runtime", "npm:7.21.0"]\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["i18next-browser-languagedetector", [\
+        ["npm:7.0.1", {\
+          "packageLocation": "./.yarn/cache/i18next-browser-languagedetector-npm-7.0.1-f651d01f4f-03129614be.zip/node_modules/i18next-browser-languagedetector/",\
+          "packageDependencies": [\
+            ["i18next-browser-languagedetector", "npm:7.0.1"],\
+            ["@babel/runtime", "npm:7.21.0"]\
           ],\
           "linkType": "HARD"\
         }]\
@@ -2026,6 +2072,42 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           "linkType": "HARD"\
         }]\
       ]],\
+      ["react-i18next", [\
+        ["npm:12.2.0", {\
+          "packageLocation": "./.yarn/cache/react-i18next-npm-12.2.0-fedcee8958-ed2d6a5bb6.zip/node_modules/react-i18next/",\
+          "packageDependencies": [\
+            ["react-i18next", "npm:12.2.0"]\
+          ],\
+          "linkType": "SOFT"\
+        }],\
+        ["virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:12.2.0", {\
+          "packageLocation": "./.yarn/__virtual__/react-i18next-virtual-2d30629cf1/0/cache/react-i18next-npm-12.2.0-fedcee8958-ed2d6a5bb6.zip/node_modules/react-i18next/",\
+          "packageDependencies": [\
+            ["react-i18next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:12.2.0"],\
+            ["@babel/runtime", "npm:7.21.0"],\
+            ["@types/i18next", null],\
+            ["@types/react", null],\
+            ["@types/react-dom", null],\
+            ["@types/react-native", null],\
+            ["html-parse-stringify", "npm:3.0.1"],\
+            ["i18next", "npm:22.4.14"],\
+            ["react", "npm:18.2.0"],\
+            ["react-dom", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:18.2.0"],\
+            ["react-native", null]\
+          ],\
+          "packagePeers": [\
+            "@types/i18next",\
+            "@types/react-dom",\
+            "@types/react-native",\
+            "@types/react",\
+            "i18next",\
+            "react-dom",\
+            "react-native",\
+            "react"\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
       ["react-icons", [\
         ["npm:4.8.0", {\
           "packageLocation": "./.yarn/cache/react-icons-npm-4.8.0-aa5423cd6c-4dbba7ad98.zip/node_modules/react-icons/",\
@@ -2111,6 +2193,15 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           "packageDependencies": [\
             ["readdirp", "npm:3.6.0"],\
             ["picomatch", "npm:2.3.1"]\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["regenerator-runtime", [\
+        ["npm:0.13.11", {\
+          "packageLocation": "./.yarn/cache/regenerator-runtime-npm-0.13.11-90bf536060-27481628d2.zip/node_modules/regenerator-runtime/",\
+          "packageDependencies": [\
+            ["regenerator-runtime", "npm:0.13.11"]\
           ],\
           "linkType": "HARD"\
         }]\
@@ -2586,6 +2677,15 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           "packageLocation": "./.yarn/cache/util-deprecate-npm-1.0.2-e3fe1a219c-474acf1146.zip/node_modules/util-deprecate/",\
           "packageDependencies": [\
             ["util-deprecate", "npm:1.0.2"]\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["void-elements", [\
+        ["npm:3.1.0", {\
+          "packageLocation": "./.yarn/cache/void-elements-npm-3.1.0-4f43780839-0390f81810.zip/node_modules/void-elements/",\
+          "packageDependencies": [\
+            ["void-elements", "npm:3.1.0"]\
           ],\
           "linkType": "HARD"\
         }]\

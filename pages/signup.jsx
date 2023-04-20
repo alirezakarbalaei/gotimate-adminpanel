@@ -4,8 +4,10 @@ import { useFormik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
 import { MdOutlineErrorOutline } from "react-icons/md";
+import { useAxios } from '@/hooks/useAxios'
 
 const signup = () => {
+  const { authFetch } = useAxios()
   const [showPass, setShowPass] = useState(false);
   const handleShowPass = () => {
     setShowPass(!showPass);
@@ -32,10 +34,9 @@ const signup = () => {
         .required("lastname is required."),
       password: Yup.string()
         .required("Please Enter your password")
-        .matches(
-          "([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+",
-          "Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character"
-        ),
+        .min(8, 'Password should be more than 8 chars')
+        .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+=[\]{}|\\;:'",.<>/?~`])[A-Za-z\d!@#$%^&*()_+=[\]{}|\\;:'",.<>/?~`]+$/
+        ,'At least one letter (uppercase or lowercase) and one special char'),
       confirmpassword: Yup.string()
         .required()
         .oneOf([Yup.ref("password"), null], "Passwords must match"),
@@ -43,7 +44,13 @@ const signup = () => {
     }),
     // submit form
     onSubmit: (values) => {
-      console.log(values);
+      const data = {
+        first_name: values.firstname,
+        last_name: values.lastname,
+        email: values.email,
+        password:values.password
+      }
+      authFetch('https://gotimate.com/api/users/register', data, 'signup' )
     },
   });
 

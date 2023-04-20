@@ -1,6 +1,17 @@
+import { useState } from 'react'
 import Head from 'next/head'
+import { useTranslation } from 'react-i18next'
+import i18n from 'i18next';
 
 const index = () => {
+  const [language, setLanguage] = useState('en')
+  const { t } = useTranslation()
+  const handleLanguageChange = (newLanguage) => {
+    setLanguage(newLanguage)
+    i18n.changeLanguage(newLanguage)
+  }
+
+
   return (
     <>
        <Head>
@@ -10,7 +21,15 @@ const index = () => {
         <title>Gotimate Accont Center</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div>im index</div>
+      <div>
+        <h1>{t('hello')}</h1>
+        <h1>{t('bye')}</h1>
+          <div className='flex gap-5' >
+          <button className='bg-gotimate text-white hover:bg-darkgot' onClick={() => handleLanguageChange('en')}>English</button>
+  <button className='bg-gotimate text-white hover:bg-darkgot' onClick={() => handleLanguageChange('fa')}>فارسی</button>
+          </div>
+
+      </div>
     </>
   )
 }
