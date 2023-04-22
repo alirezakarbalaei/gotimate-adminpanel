@@ -1,12 +1,13 @@
 import {useState} from 'react';
 import OtpInput from 'react-otp-input';
 import { useAxios } from '@/hooks/useAxios';
+import { useTranslation } from 'react-i18next'
 
 const index = () => {
   const [otp, setOtp] = useState('');
   const [changeCp, setChangeCp] = useState(false)
   const { checkEmailVerification } = useAxios()
-
+  const { t } = useTranslation()
   return (
     // <>
     // {
@@ -14,8 +15,8 @@ const index = () => {
       <section className="w-screen flex justify-center items-center h-screen acc_background">
       <div className=' absolute top-0 bottom-0 right-0 left-0 z-[1] w-screen h-screen hero-partial' ></div>
       <form onSubmit={(e) => checkEmailVerification(e,'https://gotimate.com/api/users/check_email_verification',otp)} className=" relative z-[2] flex flex-col gap-4 bg-white py-5 rounded-[20px] p-4 max-w-[400px]">
-        <h1 className='text-md font-bold ' >Email Verification</h1>
-        <p className='text-dimgot text-sm' >Lorem ipsum dolor sit amet, consectetur or sit .</p>
+        <h1 className='text-md font-bold ' >{t("emailVerificationTitle")}</h1>
+        <p className='text-dimgot text-sm' >{t("emailVerificationSubtitle")}</p>
         <div className="flex flex-col items-center justify-center gap-3" >
                 <OtpInput
             numInputs={6}
@@ -38,17 +39,12 @@ const index = () => {
               shouldAutoFocus={true}
             renderInput={(props) => <input {...props} />}
              />
-             <p className='leading-8 text-dimgot text-sm' >
-             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et .
-             </p>
+             <p className='leading-8 text-dimgot text-sm' >{t("emailVerificationDescription")}</p>
         </div>
          <button
               type="submit"
               className="w-full flex justify-center items-center gap-1 bg-gotimate transition-all hover:bg-darkgot text-white h-[40px] rounded-md mx-auto"
-            >
-             Submit
-          
-            </button>
+            >{t("emailVerificationBtn")}</button>
         </form>
         </section>
 //       :

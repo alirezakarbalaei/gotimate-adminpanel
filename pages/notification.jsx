@@ -2,15 +2,16 @@ import {useState} from 'react';
 import OtpInput from 'react-otp-input';
 import { MdDone } from 'react-icons/md'
 import Swal from "sweetalert2";
+import { useTranslation } from 'react-i18next'
 
 const notification = ({status,title,content}) => {
-
+const { t } = useTranslation()
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
       <section className="flex  justify-center items-start flex-col gap-3 bg-white rounded-[10px] p-6 max-w-[400px]">
-<h1 className="text-2xl text-left text-darkgot" >Congratulations,</h1>
-  <h1 className="text-1xl text-darkgot text-left" >You are logged in successfully.</h1>
-  <p className="text-sm text-dimgot" >We are developing the user dashboard and it will be available soon. Please be patient until it is completed.</p>
+<h1 className="text-2xl text-left text-darkgot" >{t("notificationTitle")}</h1>
+  <h1 className="text-1xl text-darkgot text-left" >{t("notificationSubtitle")}</h1>
+  <p className="text-sm text-dimgot" >{t("notificationDescription")}</p>
   {/* <div className="flex w-[100%] mt-1 ">
             <button
             type="submit"

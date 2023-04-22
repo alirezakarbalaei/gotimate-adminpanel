@@ -1,4 +1,7 @@
+import { useTranslation } from "react-i18next"
+
 const comingsoon = () => {
+  const { t } = useTranslation()
     return (
       <section className="h-full w-full flex flex-col items-center justify-center" >
        <svg width="396" height="314" viewBox="0 0 396 314" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -11,8 +14,8 @@ const comingsoon = () => {
 <path d="M166.32 131.31C166.32 130.758 166.768 130.31 167.32 130.31L198 130.31V238.64H167.32C166.768 238.64 166.32 238.192 166.32 237.64V131.31Z" fill="#FAFAFA"/>
 </svg>
 
-  <h1 className="text-3xl text-dimgot" >Coming Soon !</h1>
-  <p className="text-sm text-dimgot py-3" >We will come back soon</p>
+  <h1 className="text-3xl text-dimgot" >{t("comingsoonTitle")}</h1>
+  <p className="text-sm text-dimgot py-3" >{t("comingsoonSubtitle")}</p>
       </section>
     )
   }
