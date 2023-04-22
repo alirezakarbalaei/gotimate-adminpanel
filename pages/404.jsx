@@ -6,7 +6,9 @@ const index = ({status,title,content}) => {
 
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
-      <section className="flex  justify-center items-start flex-col gap-3 bg-white rounded-[10px] p-6 max-w-[400px]">
+      <div className=' absolute top-0 bottom-0 right-0 left-0 z-[1] w-screen h-screen hero-partial' ></div>
+      
+      <section className=" relative z-[2] flex justify-center items-start flex-col gap-3 bg-white rounded-[10px] p-6 max-w-[400px]">
 <h1 className="text-2xl text-left text-darkgot" >404</h1>
   <h1 className="text-1xl text-darkgot text-left" >Page not found.</h1>
   <p className="text-sm text-dimgot" >We are developing the product, so it is possible that the page you want will be available after the final realization of the dashboard. please be patient.</p>

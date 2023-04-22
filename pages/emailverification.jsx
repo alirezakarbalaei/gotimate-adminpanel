@@ -12,7 +12,8 @@ const index = () => {
     // {
     //   changeCp ?
       <section className="w-screen flex justify-center items-center h-screen acc_background">
-      <form onSubmit={(e) => checkEmailVerification(e,'https://gotimate.com/api/users/check_email_verification',otp)} className="flex flex-col gap-4 bg-white py-5 rounded-3xl p-4 max-w-[400px]">
+      <div className=' absolute top-0 bottom-0 right-0 left-0 z-[1] w-screen h-screen hero-partial' ></div>
+      <form onSubmit={(e) => checkEmailVerification(e,'https://gotimate.com/api/users/check_email_verification',otp)} className=" relative z-[2] flex flex-col gap-4 bg-white py-5 rounded-[20px] p-4 max-w-[400px]">
         <h1 className='text-md font-bold ' >Email Verification</h1>
         <p className='text-dimgot text-sm' >Lorem ipsum dolor sit amet, consectetur or sit .</p>
         <div className="flex flex-col items-center justify-center gap-3" >

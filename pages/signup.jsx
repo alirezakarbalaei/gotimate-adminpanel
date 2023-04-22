@@ -5,9 +5,11 @@ import { useState } from "react";
 import * as Yup from "yup";
 import { MdOutlineErrorOutline } from "react-icons/md";
 import { useAxios } from '@/hooks/useAxios'
+import { useTranslation } from 'react-i18next'
 
 const signup = () => {
   const { authFetch } = useAxios()
+  const { t } = useTranslation()
   const [showPass, setShowPass] = useState(false);
   const handleShowPass = () => {
     setShowPass(!showPass);
@@ -157,10 +159,8 @@ const signup = () => {
 
         <section className="w-full flex flex-col items-center gap-4 p-4 bg-white ">
           <div className="flex flex-col items-start w-[90%]">
-            <h1 className="text-md text-darkgot font-bold ">Create An Account</h1>
-            <p className="text-dimgot text-sm ">
-              Lorem ipsum dolor sit amet, consectetur or sitdfsgvs fuigh  rg erg eghe hgerg h .
-            </p>
+            <h1 className="text-md text-darkgot font-bold ">{t("signupTitle")}</h1>
+            <p className="text-dimgot text-sm ">{t("signupSubtitle")}</p>
           </div>
 
 
@@ -179,28 +179,13 @@ const signup = () => {
                     text-gray-400
                   "
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 21 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g opacity="0.8">
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
-                      fill="#637381"
-                    />
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
-                      fill="#637381"
-                    />
-                  </g>
-                </svg>
+               <svg width="18" height="18" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.8">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.22039 13.3556C5.00179 12.5742 6.0616 12.1352 7.16667 12.1352H13.8333C14.9384 12.1352 15.9982 12.5742 16.7796 13.3556C17.561 14.137 18 15.1968 18 16.3019V17.9685C18 18.4288 17.6269 18.8019 17.1667 18.8019C16.7064 18.8019 16.3333 18.4288 16.3333 17.9685V16.3019C16.3333 15.6388 16.0699 15.0029 15.6011 14.5341C15.1323 14.0653 14.4964 13.8019 13.8333 13.8019H7.16667C6.50363 13.8019 5.86774 14.0653 5.3989 14.5341C4.93006 15.0029 4.66667 15.6388 4.66667 16.3019V17.9685C4.66667 18.4288 4.29357 18.8019 3.83333 18.8019C3.3731 18.8019 3 18.4288 3 17.9685V16.3019C3 15.1968 3.43899 14.137 4.22039 13.3556Z" fill="#637381"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 3.80186C9.11933 3.80186 8.00004 4.92115 8.00004 6.30186C8.00004 7.68257 9.11933 8.80186 10.5 8.80186C11.8808 8.80186 13 7.68257 13 6.30186C13 4.92115 11.8808 3.80186 10.5 3.80186ZM6.33337 6.30186C6.33337 4.00067 8.19885 2.13519 10.5 2.13519C12.8012 2.13519 14.6667 4.00067 14.6667 6.30186C14.6667 8.60304 12.8012 10.4685 10.5 10.4685C8.19885 10.4685 6.33337 8.60304 6.33337 6.30186Z" fill="#637381"/>
+</g>
+</svg>
+
               </div>
               <input
                 id="firstname"
@@ -221,7 +206,7 @@ const signup = () => {
                   "border-red-500"
                 }
               `}
-                placeholder="First name"
+                placeholder={t("sinupFirstNamePlaceholder")}
                 value={formik.values.firstname}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -248,55 +233,20 @@ const signup = () => {
               </div>
               {/* text error place */}
               {formik.touched.firstname && formik.errors.firstname && (
-                <span className="absolute left-0 bottom-[-17px] text-sm text-red-500">
+                <span className="absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500">
                   {formik.errors.firstname}
                 </span>
               )}
             </div>
 
             <div className="relative w-auto">
-              <div
-                className="
-                    inline-flex
-                    items-center
-                    justify-center
-                    absolute
-                    left-0
-                    top-0
-                    h-full
-                    w-10
-                    text-gray-400
-                  "
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 21 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g opacity="0.8">
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M3.83325 4.16667C3.37682 4.16667 2.99992 4.54357 2.99992 5V15C2.99992 15.4564 3.37682 15.8333 3.83325 15.8333H17.1666C17.623 15.8333 17.9999 15.4564 17.9999 15V5C17.9999 4.54357 17.623 4.16667 17.1666 4.16667H3.83325ZM1.33325 5C1.33325 3.6231 2.45635 2.5 3.83325 2.5H17.1666C18.5435 2.5 19.6666 3.6231 19.6666 5V15C19.6666 16.3769 18.5435 17.5 17.1666 17.5H3.83325C2.45635 17.5 1.33325 16.3769 1.33325 15V5Z"
-                      fill="#637381"
-                    />
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M1.48396 4.52202C1.74789 4.14498 2.2675 4.05329 2.64454 4.31722L10.5 9.81603L18.3554 4.31722C18.7325 4.05329 19.2521 4.14498 19.516 4.52202C19.7799 4.89906 19.6883 5.41867 19.3112 5.6826L10.9779 11.5159C10.6909 11.7168 10.309 11.7168 10.0221 11.5159L1.68877 5.6826C1.31173 5.41867 1.22003 4.89906 1.48396 4.52202Z"
-                      fill="#637381"
-                    />
-                  </g>
-                </svg>
-              </div>
+             
               <input
                 id="lastname"
                 type="text"
                 name="lastname"
                 className={`text-[14px] placeholder-gray-500
-                pl-10
+                pl-5
                 pr-4
                 rounded-[6px]
                 border border-gray-400
@@ -310,7 +260,7 @@ const signup = () => {
                   "border-red-500"
                 }
               `}
-                placeholder="Last name"
+              placeholder={t("signupLastNamePlaceholder")}
                 value={formik.values.lastname}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -337,7 +287,7 @@ const signup = () => {
               </div>
               {/* text error place */}
               {formik.touched.lastname && formik.errors.lastname && (
-                <span className="absolute left-0 bottom-[-17px] text-sm text-red-500">
+                <span className="absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500">
                   {formik.errors.lastname}
                 </span>
               )}
@@ -396,7 +346,7 @@ const signup = () => {
               focus:outline-none focus:border-blue-400
               ${formik.touched.email && formik.errors.email && "border-red-500"}
             `}
-              placeholder="Enter your email"
+              placeholder={t("signupEmailPlaceholder")}
               value={formik.values.email}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -423,7 +373,7 @@ const signup = () => {
             </div>
             {/* text error place */}
             {formik.touched.email && formik.errors.email && (
-              <span className="absolute left-0 bottom-[-17px] text-sm text-red-500">
+              <span className="absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500">
                 {formik.errors.email}
               </span>
             )}
@@ -488,7 +438,7 @@ const signup = () => {
                 "border-red-500"
               }
             `}
-              placeholder="Enter your password"
+            placeholder={t("signupPasswordPlaceholder")}
               value={formik.values.password}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -579,7 +529,7 @@ const signup = () => {
                 "border-red-500"
               }
             `}
-              placeholder="Retype your password"
+            placeholder={t("signupConfirmpasswordPlaceholder")}
               value={formik.values.confirmpassword}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -614,18 +564,18 @@ const signup = () => {
 
 
           <div className="relative w-[90%]">
-            <div className="flex items-center gap-2">
+            <div className="flex gap-2">
               <input
                 type="checkbox"
                 name="terms"
-                value="checked"
+                value={formik.values.terms}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                className={`h-[40px] w-5 text-teal-500 border-2 ${formik.touched.terms && formik.errors.terms && 'text-red-500'}  background-gray-500 focus:border-teal-500 focus:ring-teal-500`}
+                className={`h-[40px] w-5 text-teal-500 border-2 focus:border-teal-500 focus:ring-teal-500`}
               />
-              <p className={`text-sm font-latoBold text-gray-500 ${formik.touched.terms && formik.errors.terms && 'border-red-500'}`}>
-                I have read and agree to the all of{" "}
-                <Link href='/comingsoon' className="text-gotimate">Terms and Conditions</Link>
+              <p className={`text-sm font-latoBold text-gray-500 ${formik.touched.terms && formik.errors.terms && 'text-red-500'}`}>
+                {t("signupTermsText")}
+                <Link href='/comingsoon' className="text-gotimate underline">{t("signupTermsLink")}</Link>
               </p>
             </div>
           </div>
@@ -634,16 +584,13 @@ const signup = () => {
             <button
               type="submit"
               className="w-full flex justify-center items-center gap-1 bg-gotimate transition-all hover:bg-darkgot text-white h-[40px] rounded-md mx-auto"
-            >
-              Sign up
-           
-            </button>
+            >{t("signupBtn")}</button>
           </div>
 
           <div className="flex text-[14px] text-darkgot gap-2">
-            Already signed up?
-            <Link className=" text-gotimate hover:text-darkgot " href="/">
-              Login now
+           {t("signupToLoginText")}
+            <Link className=" text-gotimate hover:text-darkgot " href="/login">
+              {t("signupToLoginBtn")}
             </Link>
           </div>
         </section>

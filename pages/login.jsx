@@ -135,11 +135,8 @@ useEffect(() => {
 
         <section className="w-full flex flex-col items-center gap-4 p-4 bg-white">
           <div className="flex flex-col items-start w-[90%]" >
-          <h1 className="text-md text-darkgot font-bold">Login To Account</h1>
-          {/* <h1 className="text-md text-darkgot font-bold">{t("hello")}</h1>
-          <h1 className="text-md text-darkgot font-bold">{t("bye")}</h1> */}
-
-          <p className='text-[14px] text-dimgot' >Lorem ipsum dolor sit amet, consectetur or sit dsafgfdagv fsuigh sf gfagio f go adsf .</p>
+          <h1 className="text-md text-darkgot font-bold">{t("loginTitle")}</h1>
+          <p className='text-[14px] text-dimgot' >{t("loginSubtitle")}</p>
           </div>
 
           <div className="relative w-[90%]">
@@ -195,7 +192,7 @@ useEffect(() => {
                     ${ formik.touched.email && formik.errors.email && 'border-red-500'}
                   `}
  
-              placeholder="Enter your email"
+              placeholder={t("loginEmailPlaceholder")}
               value={formik.values.email}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -220,7 +217,7 @@ useEffect(() => {
           {formik.touched.email && formik.errors.email && <MdOutlineErrorOutline className='text-red-500' />}
             </div>
             {/* text error place */}
-           { formik.touched.email && formik.errors.email && <span className='absolute left-0 bottom-[-17px] text-sm text-red-500'>{formik.errors.email}</span>}
+           { formik.touched.email && formik.errors.email && <span className='absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500'>{formik.errors.email}</span>}
           </div>
           <div className="relative w-[90%]">
             {/* left input icon */}
@@ -277,7 +274,7 @@ useEffect(() => {
                     focus:outline-none focus:border-blue-400
                     ${ formik.touched.password && formik.errors.password && 'border-red-500'}
                   `}
-              placeholder="Enter your password"
+              placeholder={t("loginPassPlaceholder")}
               value={formik.values.password}
               onChange={formik.handleChange}
             />
@@ -300,7 +297,7 @@ useEffect(() => {
             >
           {showPass ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
             </div>
-           { formik.touched.password && formik.errors.password && <span className='absolute left-0 bottom-[-17px] text-sm text-red-500'>{formik.errors.password}</span>}
+           { formik.touched.password && formik.errors.password && <span className='absolute z-[10] transition-all bg-white p-1 rounded-md border border-red-500 left-0 top-[40px] text-sm text-red-500'>{formik.errors.password}</span>}
           </div>
 
 
@@ -311,12 +308,12 @@ useEffect(() => {
             <button
               type="submit"
               className="w-full flex justify-center items-center gap-1 bg-[#05697E] transition-all hover:bg-darkgot text-white  h-[40px] rounded-md mx-auto"
-            >Login</button>
+            >{t("loginBtn")}</button>
           </div>
 
           <div className="flex text-[14px] gap-5 my-1 text-gotimate">
-            <Link href="/signup" className='hover:text-darkgot' >Sign up now</Link>|
-            <Link href="/recoverypassword" className='hover:text-darkgot' >Recovery password</Link>
+            <Link href="/signup" className='hover:text-darkgot' >{t("loginToSignup")}</Link>|
+            <Link href="/recoverypassword" className='hover:text-darkgot' >{t("loginToRecoverypassword")}</Link>
           </div>
         </section>
       </form>
