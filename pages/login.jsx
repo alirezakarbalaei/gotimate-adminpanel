@@ -128,7 +128,7 @@ useEffect(() => {
           >
             Back to home
             <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M6.125 3.125L10.5 7.5L6.125 11.875" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.125 3.125L10.5 7.5L6.125 11.875" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
 </svg>
           </button>
         </section> */}

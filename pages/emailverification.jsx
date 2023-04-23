@@ -130,9 +130,9 @@ const index = () => {
 //                   <path
 //                     d="M6.125 3.125L10.5 7.5L6.125 11.875"
 //                     stroke="#FAFAFA"
-//                     stroke-width="1.5"
-//                     stroke-linecap="round"
-//                     stroke-linejoin="round"
+//                     strokeWidth="1.5"
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
 //                   />
 //                 </svg>
 //               </span>

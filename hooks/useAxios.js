@@ -7,9 +7,9 @@ import Swal from "sweetalert2";
 import { useLocalStorage } from "./useLocalStorage";
 
 export const useAxios = (url) => {
-  const [tempData, setTempData] = useLocalStorage("_WDfvsdvQhgSXCvdfs", null);
+  const [tempData, setTempData] = useLocalStorage("_WDfvsdv", null);
   const [token, setToken] = useLocalStorage(
-    "_vsfhTrsgbUpAdwetgsdgvSDTRETASFasg",
+    "_vsfhTrsgb",
     null
   );
   const router = useRouter();
@@ -23,6 +23,7 @@ export const useAxios = (url) => {
     StepThree: false,
   });
 
+  // created style for toaseter
   const Toast = Swal.mixin({
     toast: true,
     position: "top-end",
@@ -34,6 +35,18 @@ export const useAxios = (url) => {
       toast.addEventListener("mouseleave", Swal.resumeTimer);
     },
   });
+
+  const config = {
+    headers: {
+      "Content-Type": "Application/json",
+    },
+  };
+
+  const otpSubjects = {
+    newUser : "New User Verification",
+    emailVerification: "Verification Email",
+    passRecovery: "Recovery Password"
+  }
 
   useEffect(() => {
     const fetchData = async () => {
@@ -51,13 +64,14 @@ export const useAxios = (url) => {
 
   const authFetch = async (url, values, presentPage) => {
     setTempData(null);
-    setTempData({ email: values.email, subject: "Verification Email" });
     try {
-      const config = {
-        headers: {
-          "Content-Type": "Application/json",
-        },
-      };
+// predefined data for second async request after signup to email otp end point
+      setTempData({
+        email:values.email,
+        subject:otpSubjects.newUser
+      })
+      // values parameter in below function based of inputs entry from components that this hook is implemented inside
+      // can be different and is efficient that declared one time
       const retrivedData = JSON.stringify(values);
       const res = await axios.post(url, retrivedData, config);
       if (presentPage === "signup") {
@@ -65,45 +79,50 @@ export const useAxios = (url) => {
           icon: "success",
           title: `signed up Successfully!`,
         });
-        console.log("local storage obj before call checkEmail: ", tempData);
-        axios
-          .post(
-            "https://gotimate.com/api/users/send_email_verification",
+        axios.post("https://gotimate.com/api/users/send_email_verification",
             tempData,
             config
           )
           .then((res) => {
-            console.log("res of email otp: ", res);
+            console.log(res)
             router.push("/emailverification");
-          });
+          }).catch(err => {
+            Toast.fire({
+              icon: "error",
+              title: `${t(`${err.response.data.data.errorCode}`)}`,
+            });
+          })
       } else {
         Toast.fire({
           icon: "success",
           title: `Login Successfully!`,
         });
-        console.log("access token is: ", res.data.data.content.access_token);
         setToken(res.data.data.content.access_token);
         router.push("/notification");
       }
       setData(res.data);
     } catch (err) {
-      console.log("why error? ", err);
+      const retrivedData = JSON.stringify(values);
       setIsError(err.message);
       if (err.response.data.data.errorCode === "100007") {
+        setTempData(values)
         router.push("/2fa");
+        // then we should call loginWith2fa method from 2fa component
       } else if (err.response.data.data.errorCode === "100008") {
-        axios
-          .post(
+      const retrivedData = JSON.stringify(values);
+    setTempData({ email: values.email, subject: otpSubjects.emailVerification });
+        axios.post(
             "https://gotimate.com/api/users/send_email_verification",
             tempData
           )
           .then((res) => {
-            console.log("res of email otp: ", res);
             router.push("/emailverification");
           });
         setTempData(null);
         router.push("/emailverification");
-      } else {
+      }else if(err.response.data.data.errorCode === "100003"){
+        router.push("/login")
+      }else {
         Toast.fire({
           icon: "error",
           title: `${t(`${err.response.data.data.errorCode}`)}`,
@@ -123,7 +142,6 @@ export const useAxios = (url) => {
           "Content-Type": "Application/json",
         },
       };
-      console.log("values from check mail func: ", typeof value);
       const res = await axios.post(
         url,
         JSON.stringify({
@@ -142,22 +160,46 @@ export const useAxios = (url) => {
         title: `${t(`${err.response.data.data.errorCode}`)}`,
       });
     } finally {
-      console.log("final otp");
+      setIsLoading(false)
     }
   };
 
+
+  const loginWith2fa = async (twofaToken) => {
+    try{
+   const finalData = {
+        ...tempData,
+        twoFA_token:twofaToken
+      }
+      const res = await axios.post('https://gotimate.com/api/users/login',JSON.stringify(finalData),config)
+      Toast.fire({
+        icon: "success",
+        title: `Login Successfully!`,
+      });
+      setTempData(null)
+      setToken(res.data.data.content.access_token);
+      router.push('/notification')
+    }catch(err){
+      Toast.fire({
+        icon: "error",
+        title: `${t(`${err.response.data.data.errorCode}`)}`,
+      });
+    }finally{
+      setIsLoading(false)
+    }
+  }
+
   // this function send otp (email verification) now presents in password recovery
-  const sendOtp = async (values) => {
+  const sendOtp = async (value) => {
+    const finalData = {
+      email:value.email,
+      subject:otpSubjects.passRecovery
+    }
     try {
-      const config = {
-        headers: {
-          "Content-Type": "Application/json",
-        },
-      };
-      const retrivedData = JSON.stringify(values);
+    
       const res = await axios.post(
         "https://gotimate.com/api/users/send_email_verification",
-        retrivedData,
+        JSON.stringify(finalData),
         config
       );
       Toast.fire({
@@ -180,17 +222,11 @@ export const useAxios = (url) => {
   };
   // this func resend otp(resend email verification) now present in step two of password recovery
   const resendOtp = async () => {
-    console.log("im runnin");
   };
   // this function is in the last step of password recovery and send the complete data for change password in recovery password
   const recoveryPassword = async (e, values) => {
     e.preventDefault();
     try {
-      const config = {
-        headers: {
-          "Content-Type": "Application/json",
-        },
-      };
       const retrivedData = JSON.stringify(values);
       const res = await axios.post(
         "https://gotimate.com/users/send_email_verification",
@@ -198,7 +234,6 @@ export const useAxios = (url) => {
         config
       );
     } catch (err) {
-      console.log("this is error from password recovery: ", err);
     } finally {
       setIsLoading(false);
     }
@@ -214,5 +249,6 @@ export const useAxios = (url) => {
     sendOtp,
     resendOtp,
     recoveryPassSteps,
+    loginWith2fa
   };
 };

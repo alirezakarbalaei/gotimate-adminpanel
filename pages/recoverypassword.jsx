@@ -17,8 +17,7 @@ const VerifyEmail = ({currentStep, setCurrentStep, ...props}) => {
   const [showSend, setShowSend] = useState(false)
   const emailFormik = useFormik({
     initialValues: {
-      email: "",
-      subject: "Recovery Password"
+      email: ""
     },
     validationSchema: Yup.object({
       email: Yup.string()
@@ -26,14 +25,13 @@ const VerifyEmail = ({currentStep, setCurrentStep, ...props}) => {
         .required("Email is required!"),
     }),
     onSubmit: (values) => {
-      console.log(values);
+   
     },
   });
 
   function handleOtpChange(value) {
     setOtp(value);
     if(value.length === 6){
-      console.log('dada: ',value)
       setShowSend(true)
     }
   }
@@ -144,9 +142,9 @@ const VerifyEmail = ({currentStep, setCurrentStep, ...props}) => {
               <path
                 d="M6.125 3.125L10.5 7.5L6.125 11.875"
                 stroke="inherit"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </button>
