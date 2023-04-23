@@ -49,8 +49,9 @@ useEffect(() => {
     <>
     <section className="w-screen flex justify-center items-center h-screen acc_background">
       <div className=' absolute top-0 bottom-0 right-0 left-0 z-[1] w-screen h-screen hero-partial' ></div>
-      <form onSubmit={formik.handleSubmit} className=" relative z-[2] flex md:w-1/3 rounded-[20px] overflow-hidden ">
-        {/* <section className="w-full hidden md:flex flex-col items-center justify-center bg-[#05697E] p-7">
+      <form onSubmit={formik.handleSubmit} className=" relative z-[2] flex md:w-1/3 rounded-[20px] overflow-hidden">
+        {
+        /* <section className="w-full hidden md:flex flex-col items-center justify-center bg-[#05697E] p-7">
           <svg
             width="197"
             height="41"
@@ -133,7 +134,7 @@ useEffect(() => {
           </button>
         </section> */}
 
-        <section className="w-full flex flex-col items-center gap-4 p-4 bg-white">
+        <section className="w-full flex flex-col items-center gap-4 p-4 sm:bg-[#fafafa] ">
           <div className="flex flex-col items-start w-[90%]" >
           <h1 className="text-md text-darkgot font-bold">{t("loginTitle")}</h1>
           <p className='text-[14px] text-dimgot' >{t("loginSubtitle")}</p>

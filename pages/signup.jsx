@@ -158,7 +158,7 @@ const signup = () => {
           </button>
         </section> */}
 
-        <section className="w-full flex flex-col items-center gap-4 p-4 bg-white ">
+        <section className="w-full flex flex-col items-center gap-4 p-4 sm:bg-[#fafafa] ">
           <div className="flex flex-col items-start w-[90%]">
             <h1 className="text-md text-darkgot font-bold ">{t("signupTitle")}</h1>
             <p className="text-dimgot text-sm ">{t("signupSubtitle")}</p>

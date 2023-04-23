@@ -5,7 +5,7 @@ const errorreport = () => {
 
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
-      <form className="flex flex-col gap-4 bg-white py-5 rounded-3xl p-4 max-w-[400px]">
+      <form className="flex flex-col gap-4 sm:bg-[#fafafa] py-5 rounded-3xl p-4 max-w-[400px]">
         <h1 className='text-3xl font-bold ' >Error Report</h1>
         <p>Lorem ipsum dolor sit amet, consectetur or sit .</p>
         <div className="flex flex-col items-center justify-center gap-3" >
