@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Head from 'next/head'
 import { useTranslation } from 'react-i18next'
 import i18n from 'i18next';
+import { useRouter } from 'next/router'
 
 const index = () => {
   const [language, setLanguage] = useState('en')
@@ -10,8 +11,15 @@ const index = () => {
     setLanguage(newLanguage)
     i18n.changeLanguage(newLanguage)
   }
+const router = useRouter()
 
-
+//useEffect code block is temporary till the main page of the dashboard get restricted 
+//by frontend and access token setted to the localstorage in a propper middleware.
+useEffect(() => {
+  if(router.pathname.includes('/')){
+    router.push('/comingsoon')
+  }
+},[])
   return (
     <>
        <Head>
@@ -21,7 +29,7 @@ const index = () => {
         <title>Gotimate Accont Center</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div>
+      {/* <div>
         <h1>{t('hello')}</h1>
         <h1>{t('bye')}</h1>
           <div className='flex gap-5' >
@@ -29,7 +37,7 @@ const index = () => {
   <button className='bg-gotimate text-white hover:bg-darkgot' onClick={() => handleLanguageChange('fa')}>فارسی</button>
           </div>
 
-      </div>
+      </div> */}
     </>
   )
 }

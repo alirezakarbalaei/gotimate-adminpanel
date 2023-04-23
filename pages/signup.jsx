@@ -58,9 +58,10 @@ const signup = () => {
 
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
+      <div className=' absolute top-0 bottom-0 right-0 left-0 z-[1] w-screen h-screen hero-partial' ></div>
       <form
         onSubmit={formik.handleSubmit}
-        className=" flex w-[80%] md:w-1/3 rounded-[20px] overflow-hidden"
+        className="relative z-[2] flex w-[80%] md:w-1/3 rounded-[20px] overflow-hidden"
       >
         {/* <section className="w-full hidden md:flex flex-col items-center justify-center bg-[#05697E] p-7">
           <svg

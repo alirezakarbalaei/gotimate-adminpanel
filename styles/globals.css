@@ -20,7 +20,7 @@ body {
   @media only screen and (min-width: 728px) {
 
     .acc_background {
-      @apply bg-[url('/acc-background.png')] bg-cover
+      @apply bg-[url('/acc-background.jpg')] bg-cover
     }
     .hero-partial {
       background-color: rgba(0, 0, 0, 0.636);
