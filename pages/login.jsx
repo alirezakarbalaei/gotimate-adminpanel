@@ -32,7 +32,7 @@ const handleShowPass = () => {
     ,
     // submit form
     onSubmit : (values) => {
-      authFetch('https://gotimate.com/api/users/login', values, 'login')
+      authFetch('https://dashboard.gotimate.com/api/users/login', values, 'login')
   }
 })
 

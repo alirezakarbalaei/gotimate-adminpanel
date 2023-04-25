@@ -52,7 +52,7 @@ const signup = () => {
         email: values.email,
         password:values.password
       }
-      authFetch('https://gotimate.com/api/users/register', data, 'signup' )
+      authFetch('https://dashboard.gotimate.com/api/users/register', data, 'signup' )
     },
   });
 
