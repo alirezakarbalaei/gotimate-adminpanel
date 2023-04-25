@@ -79,7 +79,7 @@ export const useAxios = (url) => {
           icon: "success",
           title: `signed up Successfully!`,
         });
-        axios.post("https://gotimate.com/api/users/send_email_verification",
+        axios.post("https://dashboard.gotimate.com/api/users/send_email_verification",
             tempData,
             config
           )
@@ -112,7 +112,7 @@ export const useAxios = (url) => {
       const retrivedData = JSON.stringify(values);
     setTempData({ email: values.email, subject: otpSubjects.emailVerification });
         axios.post(
-            "https://gotimate.com/api/users/send_email_verification",
+            "https://dashboard.gotimate.com/api/users/send_email_verification",
             tempData
           )
           .then((res) => {
@@ -171,7 +171,7 @@ export const useAxios = (url) => {
         ...tempData,
         twoFA_token:twofaToken
       }
-      const res = await axios.post('https://gotimate.com/api/users/login',JSON.stringify(finalData),config)
+      const res = await axios.post('https://dashboard.gotimate.com/api/users/login',JSON.stringify(finalData),config)
       Toast.fire({
         icon: "success",
         title: `Login Successfully!`,
@@ -198,7 +198,7 @@ export const useAxios = (url) => {
     try {
     
       const res = await axios.post(
-        "https://gotimate.com/api/users/send_email_verification",
+        "https://dashboard.gotimate.com/api/users/send_email_verification",
         JSON.stringify(finalData),
         config
       );
@@ -229,7 +229,7 @@ export const useAxios = (url) => {
     try {
       const retrivedData = JSON.stringify(values);
       const res = await axios.post(
-        "https://gotimate.com/users/send_email_verification",
+        "https://dashboard.gotimate.com/users/send_email_verification",
         values,
         config
       );
