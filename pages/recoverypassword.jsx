@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import OtpInput from "react-otp-input";
 import { TiTick } from "react-icons/ti";
-import { useAxios } from "@/hooks/useAxios";
+import { useAuth } from "@/hooks/useAuth";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
 
 
 const VerifyEmail = ({currentStep, setCurrentStep, ...props}) => {
-  const {sendOtp,resendOtp,recoveryPassSteps} = useAxios()
+  const {sendOtp,resendOtp,recoveryPassSteps} = useAuth()
   const [showOtp, setShowOtp] = useState(false);
   const [otp, setOtp] = useState("");
   const { initialMinute = 0, initialSeconds = 60 } = props;

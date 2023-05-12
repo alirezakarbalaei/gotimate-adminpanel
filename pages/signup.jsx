@@ -4,11 +4,11 @@ import { useFormik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
 import { MdOutlineErrorOutline } from "react-icons/md";
-import { useAxios } from '@/hooks/useAxios'
+import { useAuth } from '@/hooks/useAuth'
 import { useTranslation } from 'react-i18next'
 
 const signup = () => {
-  const { authFetch } = useAxios()
+  const { authFetch } = useAuth()
   const { t } = useTranslation()
   const [showPass, setShowPass] = useState(false);
   const handleShowPass = () => {

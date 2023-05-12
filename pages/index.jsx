@@ -29,15 +29,7 @@ useEffect(() => {
         <title>Gotimate Accont Center</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      {/* <div>
-        <h1>{t('hello')}</h1>
-        <h1>{t('bye')}</h1>
-          <div className='flex gap-5' >
-          <button className='bg-gotimate text-white hover:bg-darkgot' onClick={() => handleLanguageChange('en')}>English</button>
-  <button className='bg-gotimate text-white hover:bg-darkgot' onClick={() => handleLanguageChange('fa')}>فارسی</button>
-          </div>
-
-      </div> */}
+    
     </>
   )
 }

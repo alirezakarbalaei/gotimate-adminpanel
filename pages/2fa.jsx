@@ -1,12 +1,12 @@
 import {useState} from 'react';
 import OtpInput from 'react-otp-input';
-import { useAxios } from '@/hooks/useAxios';
+import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next'
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import handler from './api/hello';
 
 const index = () => {
-  const {loginWith2fa} = useAxios()
+  const {loginWith2fa} = useAuth()
   const [twofaToken, setTwofaToken] = useState('');
 const { t } = useTranslation()
 const [tempData, setTempData] = useLocalStorage('_WDfvsdvQhgSXCvdfs')

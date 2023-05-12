@@ -1,12 +1,12 @@
 import {useState} from 'react';
 import OtpInput from 'react-otp-input';
-import { useAxios } from '@/hooks/useAxios';
+import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next'
 
 const index = () => {
   const [otp, setOtp] = useState('');
   const [changeCp, setChangeCp] = useState(false)
-  const { checkEmailVerification } = useAxios()
+  const { checkEmailVerification } = useAuth()
   const { t } = useTranslation()
   return (
     // <>

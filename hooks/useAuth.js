@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import errorCodes from "../errorCodes";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import Swal from "sweetalert2";
 import { useLocalStorage } from "./useLocalStorage";
+import Cookies from 'js-cookie';
 
-export const useAxios = (url) => {
+export const useAuth = (url) => {
   const [tempData, setTempData] = useLocalStorage("_WDfvsdv", null);
   const [token, setToken] = useLocalStorage(
     "_vsfhTrsgb",
@@ -98,7 +98,8 @@ export const useAxios = (url) => {
           title: `Login Successfully!`,
         });
         setToken(res.data.data.content.access_token);
-        router.push("/notification");
+        Cookies.set('access_token',token)
+        router.push("/dashboard");
       }
       setData(res.data);
     } catch (err) {

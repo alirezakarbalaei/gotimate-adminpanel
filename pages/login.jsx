@@ -6,14 +6,14 @@ import { useFormik } from 'formik'
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
 import { MdOutlineErrorOutline } from 'react-icons/md'
 import * as Yup from 'yup'
-import { useAxios } from '@/hooks/useAxios';
+import { useAuth } from '@/hooks/useAuth';
 
 
 const login = () => {
   const router = useRouter()
   const { t } = useTranslation()
 const [showPass, setShowPass] = useState(false)
-const {data, isLoading, isError, authFetch} = useAxios()
+const {data, isLoading, isError, authFetch} = useAuth()
 
 const handleShowPass = () => {
   setShowPass(!showPass)
