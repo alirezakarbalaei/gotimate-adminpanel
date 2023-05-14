@@ -8,14 +8,14 @@ const Header = () => {
         <p className="text-dimgot text-sm">GTM Balance</p>
       </section>
       <section className="flex justify-between gap-[27px]">
-        <select className="border-none cursor-pointer rounded-[15px] w-auto duration-300 hover:bg-inherit focus:outline-none focus:text-[#0A5F6B] active:border-none">
+        <select className="border-none bg-white cursor-pointer rounded-[15px] w-auto duration-300 hover:bg-[#fafafa] focus:outline-none focus:text-gotimate active:border-none">
           <option defaultValue>
             EN
           </option>
-          <option value="US">US</option>
-          <option value="CA">CA</option>
-          <option value="FR">FR</option>
-          <option value="DE">DE</option>
+          <option disabled value="US">US</option>
+          <option disabled value="CA">CA</option>
+          <option disabled value="FR">FR</option>
+          <option disabled value="DE">DE</option>
         </select>
         <button className="flex justify-center items-center">
           <svg

@@ -4,22 +4,18 @@ import { useTranslation } from 'react-i18next'
 import i18n from 'i18next';
 import { useRouter } from 'next/router'
 
+
 const index = () => {
+  const router = useRouter()
   const [language, setLanguage] = useState('en')
   const { t } = useTranslation()
   const handleLanguageChange = (newLanguage) => {
     setLanguage(newLanguage)
     i18n.changeLanguage(newLanguage)
   }
-const router = useRouter()
 
-//useEffect code block is temporary till the main page of the dashboard get restricted 
-//by frontend and access token setted to the localstorage in a propper middleware.
-useEffect(() => {
-  if(router.pathname.includes('/')){
-    router.push('/comingsoon')
-  }
-},[])
+
+
   return (
     <>
        <Head>

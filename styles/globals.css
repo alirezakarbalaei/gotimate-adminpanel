@@ -7,7 +7,7 @@
 }
 
 body {
-  background-color: #fafafa;
+  background-color: #fff;
 }
 
 a {
@@ -15,6 +15,9 @@ a {
   text-decoration: none;
 }
 
+section {
+  @apply relative overflow-hidden;
+}
 .swal-overlay {
   z-index: 99999;
 }
@@ -65,11 +68,31 @@ a {
   grid-template-areas:
     "n h h h h h h h h h h h"
     "n c c c c c c c c c c c"
-    "n c c c c c c c c c c c";
+    "n f f f f f f f f f f f";
   grid-template-rows: 90px 1fr;
   grid-template-columns: minmax(200px,210px) 1fr;
 }
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-areas:
+      "h h h h h h h h h h h h"
+      "c c c c c c c c c c c c"
+      "c f f f f f f f f f f f";
+    grid-template-rows: 60px 1fr;
+    grid-template-columns: 1fr;
+  }
+  .dashboard-nav {
+    display: none;
+  }
+}
+
+
 .dashboard-nav {
+  @apply shadow-lg fixed;
   grid-area: n;
   height: 100vh;
 }
@@ -78,7 +101,10 @@ a {
   @apply flex justify-between items-center text-[#637381] px-7 shadow-md ;
 }
 .dashboard-content {
+  display: grid;
   grid-area: c;
+  background-color: #fafafa;
+  row-gap:15px;
 }
 
 .swiper {
@@ -87,7 +113,7 @@ a {
 }
 
 .swiper-slide {
-  @apply p-5 mb-3 ;
+  @apply py-5 mb-3 ;
   display: flex;
 }
 

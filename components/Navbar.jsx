@@ -1,11 +1,13 @@
 import NavItem from "./NavItem"
-import {RiDashboardLine} from 'react-icons/ri'
+import {RiDashboardLine,RiLogoutBoxLine} from 'react-icons/ri'
+import Cookies from 'js-cookie'
+import { useAuth } from "@/hooks/useAuth"
 
 const Navbar = () => {
- 
+const {logout} = useAuth()
 
   return (
-    <div className='dashboard-nav py-5 px-3 shadow-lg text-[#637381] ' >
+    <div className='dashboard-nav relative py-5 px-3 h  text-[#637381] ' >
       <section className="logo-container mb-[30px] " >
       <svg width="180" height="37" viewBox="0 0 180 37" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path fillRule="evenodd" clipRule="evenodd" d="M18.2215 5.82285C18.2215 6.62793 17.566 7.27058 16.7681 7.37761C15.1212 7.59851 13.5397 8.19288 12.1475 9.1231C10.3496 10.3244 8.94832 12.0319 8.12083 14.0296C7.29334 16.0274 7.07684 18.2256 7.49868 20.3464C7.92053 22.4672 8.96179 24.4152 10.4908 25.9442C12.0198 27.4732 13.9678 28.5145 16.0886 28.9363C18.2094 29.3582 20.4076 29.1417 22.4054 28.3142C24.4031 27.4867 26.1106 26.0854 27.3119 24.2875C28.2421 22.8953 28.8365 21.3138 29.0574 19.6669C29.1644 18.869 29.8071 18.2135 30.6121 18.2135H34.9853C35.7904 18.2135 36.4491 18.8672 36.3848 19.6697C36.137 22.7604 35.1036 25.7454 33.3721 28.3368C31.3699 31.3333 28.5241 33.6688 25.1946 35.048C21.865 36.4271 18.2013 36.7879 14.6667 36.0849C11.132 35.3818 7.88529 33.6464 5.33697 31.098C2.78864 28.5497 1.05321 25.3029 0.350129 21.7683C-0.352951 18.2337 0.00789503 14.57 1.38704 11.2404C2.76618 7.91087 5.10168 5.06505 8.09819 3.06285C10.6896 1.33135 13.6746 0.298013 16.7653 0.0502438C17.5678 -0.0140905 18.2215 0.644616 18.2215 1.44969V5.82285Z" fill="#1F2D3D"/>
@@ -20,7 +22,8 @@ const Navbar = () => {
 <path d="M178.976 22.2653L177.172 20.6246C176.647 21.2809 175.892 21.7731 174.907 22.1341C173.923 22.495 172.971 22.6591 172.02 22.6591C170.445 22.6591 169.099 22.2325 168.016 21.3465C166.901 20.4605 166.277 19.2792 166.146 17.8026H179.928C180.223 14.718 179.6 12.3882 178.058 10.7475C176.515 9.10682 174.448 8.28646 171.823 8.28646C169.362 8.28646 167.36 9.074 165.785 10.6491C164.21 12.2242 163.423 14.2586 163.423 16.6869C163.423 19.2464 164.21 21.3137 165.785 22.856C167.36 24.3982 169.395 25.153 171.954 25.153C173.267 25.153 174.579 24.9233 175.859 24.4311C177.106 23.9388 178.156 23.2169 178.944 22.2653H178.976ZM177.369 15.5384H166.146C166.343 14.0289 166.999 12.8476 168.082 11.9945C169.132 11.1413 170.412 10.7147 171.889 10.7147C173.496 10.7147 174.809 11.1413 175.793 11.9945C176.778 12.8476 177.303 14.0289 177.369 15.5712V15.5384Z" fill="#1F2D3D"/>
 </svg>
       </section>
-      <NavItem menuName='Dashboard' icon={<RiDashboardLine/>} subMenus={[{
+      <NavItem mainRoute='/dashboard' menuName='Dashboard' icon={<RiDashboardLine/>} subMenus={false} /> 
+      <NavItem mainRoute='/profile' menuName='Profile' icon={<RiDashboardLine/>} subMenus={[{
         name:'1',
         route:'/'
       },{
@@ -30,7 +33,7 @@ const Navbar = () => {
         name:'1',
         route:'/'
       }]} /> 
-      <NavItem menuName='Profile' icon={<RiDashboardLine/>} subMenus={[{
+            <NavItem mainRoute='/' menuName='Projects' icon={<RiDashboardLine/>} subMenus={[{
         name:'1',
         route:'/'
       },{
@@ -40,7 +43,7 @@ const Navbar = () => {
         name:'1',
         route:'/'
       }]} /> 
-            <NavItem menuName='Projects' icon={<RiDashboardLine/>} subMenus={[{
+           <NavItem mainRoute='/' menuName='Financial' icon={<RiDashboardLine/>} subMenus={[{
         name:'1',
         route:'/'
       },{
@@ -50,16 +53,20 @@ const Navbar = () => {
         name:'1',
         route:'/'
       }]} /> 
-           <NavItem menuName='Financial' icon={<RiDashboardLine/>} subMenus={[{
-        name:'1',
-        route:'/'
-      },{
-        name:'1',
-        route:'/'
-      },{
-        name:'1',
-        route:'/'
-      }]} /> 
+      {/* logout btn */}
+        <section className={`absolute bottom-0 px-3 cursor-pointer flex-col justify-between rounded-[15px] py-5 my-2`}>
+      <div
+        onClick={logout}
+        className="flex justify-between items-center pb-2 "
+      >
+        <div className={` logout-recognition flex justify-center items-center gap-2`} >
+        <RiLogoutBoxLine />
+Logout
+        </div>
+      </div>
+
+    </section>
+      
     </div>
   )
 }

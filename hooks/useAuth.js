@@ -238,7 +238,12 @@ export const useAuth = (url) => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }
+
+  const logout = () => {
+    Cookies.remove('access_token')
+    router.push('/login')
+  }
 
   return {
     data,
@@ -250,6 +255,7 @@ export const useAuth = (url) => {
     sendOtp,
     resendOtp,
     recoveryPassSteps,
-    loginWith2fa
+    loginWith2fa,
+    logout
   };
 };

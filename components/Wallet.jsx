@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useGetWalletsQuery } from "@/redux/api/WalletsApi";
 import { setCurrencies, setFiats, setGtm } from "@/redux/features/walletsSlice";
 import { WalletsLoader } from "./Loaders";
@@ -48,15 +48,13 @@ const Wallet = () => {
     }
   }, [isLoading]);
 
-  // useEffect(() => {
-  //   console.log(gtm)
-  // },[gtm])
+ 
 
   return (
     <>
       <Swiper
         breakpoints={walletBreakpoints}
-        spaceBetween={1}
+        spaceBetween={20}
         pagination={{
           clickable: true,
         }}

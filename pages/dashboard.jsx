@@ -1,12 +1,18 @@
 import Wallet from '@/components/Wallet'
-import Layout from '@/components/Layout'
+import {ProjectsExcerpt} from '@/components/Projects'
+import { LastQuestionaries } from '@/components/Questionary'
+import Statistics from '@/components/Statistics'
+
 
 const dashboard = () => {
 
   return (
-    <Layout>
+    <>
       <Wallet />
-    </Layout>
+      <ProjectsExcerpt />
+      <LastQuestionaries />
+      <Statistics />
+    </>
   )
 }
 

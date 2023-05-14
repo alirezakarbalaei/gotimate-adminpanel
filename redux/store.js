@@ -1,16 +1,20 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { configureStore, getDefaultMiddleware } from '@reduxjs/toolkit'
 import recoveryReducer from './features/recoverySlice'
 import walletsSlice from './features/walletsSlice'
 import { WalletsApi } from './api/WalletsApi'
+import { ProjectsApi } from './api/ProjectsApi'
+import { QuestionaryApi } from './api/QuestionaryApi'
+
+const middleware = [...getDefaultMiddleware(), WalletsApi.middleware, ProjectsApi.middleware, QuestionaryApi.middleware];
 
 export const store = configureStore({
     reducer: {
        password: recoveryReducer,
        wallets: walletsSlice,
        [WalletsApi.reducerPath]: WalletsApi.reducer,
+       [ProjectsApi.reducerPath]: ProjectsApi.reducer,
+       [QuestionaryApi.reducerPath]: QuestionaryApi.reducer,
     },
-
-    middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware().concat(WalletsApi.middleware)
+    middleware
 })
 
