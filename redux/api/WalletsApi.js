@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 export const WalletsApi = createApi({
     reducerPath:'walletsApi',
     baseQuery: fetchBaseQuery({
-        baseApiUrl: process.env.baseApiUrl,
+        baseUrl: process.env.baseUrl,
         prepareHeaders: (headers) => {
             const token = Cookies.get('access_token');
             if (token) {

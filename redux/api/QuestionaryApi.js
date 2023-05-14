@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 export const QuestionaryApi = createApi({
     reducerPath:'questionaryApi',
     baseQuery: fetchBaseQuery({
-        baseApiUrl: process.env.baseApiUrl,
+        baseUrl: process.env.baseUrl,
         prepareHeaders: (headers) => {
             const token = Cookies.get('access_token');
             if (token) {
