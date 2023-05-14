@@ -5,8 +5,11 @@ import { useTranslation } from "react-i18next";
 import Swal from "sweetalert2";
 import { useLocalStorage } from "./useLocalStorage";
 import Cookies from 'js-cookie';
+import { useDispatch } from "react-redux";
+import { setAuth } from "@/redux/features/authSlice";
 
 export const useAuth = (url) => {
+  const dispatch = useDispatch()
   const [tempData, setTempData] = useLocalStorage("_WDfvsdv", null);
   const [token, setToken] = useLocalStorage(
     "_vsfhTrsgb",
@@ -99,6 +102,7 @@ export const useAuth = (url) => {
         });
         setToken(res.data.data.content.access_token);
         Cookies.set('access_token',token)
+        dispatch(setAuth(true))
         router.push("/dashboard");
       }
       setData(res.data);
@@ -242,6 +246,7 @@ export const useAuth = (url) => {
 
   const logout = () => {
     Cookies.remove('access_token')
+    dispatch(setAuth(false))
     router.push('/login')
   }
 

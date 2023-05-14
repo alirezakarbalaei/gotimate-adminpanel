@@ -1,10 +1,11 @@
 import Status from "../Status/Status";
 import { useState, useEffect } from "react";
 import { useGetLastQuestionaryQuery } from "@/redux/api/QuestionaryApi";
+import { RiChat3Line } from "react-icons/ri";
 import DefaultTooltip from "../Tooltips/DefaultTooltip";
-import { RiChat3Line } from 'react-icons/ri'
 
 const LastQuestionaries = () => {
+  const [isShown, setIsShown] = useState(false);
   const {
     data: lastQuestionaries = {},
     isLoading,
@@ -68,28 +69,36 @@ const LastQuestionaries = () => {
               <th scope="col" className=" py-3">
                 Description
               </th>
-              <th scope="col" className="py-3" style={{width:'fit-content'}} >
+              <th scope="col" className="py-3" style={{ width: "fit-content" }}>
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="text-center" >
+          <tbody className="text-center">
             {data?.map((questionary, i) => (
-            <tr key={i} >
-              <td scope="row" className=" text-left font-semibold">{questionary.questionnaire_name}</td>
-              <td className=" py-4">{questionary.reward} GTM</td>
-              <td className=" py-4 my-auto">{questionary.project.name}</td>
-              <td className="flex justify-center py-4">
-                <Status status={`${questionary.user_answer_status.status}`} />
-              </td>
-              <td className=" py-4">{questionary.created_at}</td>
-              <td className=" py-4">{questionary.description}</td>
-              <td className=" py-4 flex justify-center items-center" >
-              <RiChat3Line />
-              </td>
-            </tr>
+              <tr key={i}>
+                <td scope="row" className=" text-left font-semibold">
+                  {questionary.questionnaire_name}
+                </td>
+                <td className=" py-4">{questionary.reward} GTM</td>
+                <td className=" py-4 my-auto">{questionary.project.name}</td>
+                <td className="flex justify-center py-4">
+                  <Status status={`${questionary.user_answer_status.status}`} />
+                </td>
+                <td className=" py-4">{questionary.created_at}</td>
+                <td className=" py-4">{questionary.description}</td>
+                <td
+                  onMouseEnter={() => setIsShown(true)}
+                  onMouseLeave={() => setIsShown(false)}
+                  className=" py-4 flex justify-center items-center"
+                >
+                 <DefaultTooltip tooltip={`${questionary.user_answer_status.message}`} >
+                    <RiChat3Line />
+                 </DefaultTooltip>
+                
+                </td>
+              </tr>
             ))}
-
           </tbody>
         </table>
       </div>

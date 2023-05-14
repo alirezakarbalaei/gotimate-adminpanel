@@ -4,7 +4,7 @@ import Cookies from "js-cookie";
 export const ProjectsApi = createApi({
   reducerPath: "projectsApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.baseUrl,
+    baseApiUrl: process.env.baseApiUrl,
     prepareHeaders: (headers) => {
       const token = Cookies.get("access_token");
       if (token) {

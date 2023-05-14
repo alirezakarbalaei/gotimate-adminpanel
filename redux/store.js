@@ -1,6 +1,7 @@
 import { configureStore, getDefaultMiddleware } from '@reduxjs/toolkit'
 import recoveryReducer from './features/recoverySlice'
 import walletsSlice from './features/walletsSlice'
+import authSlice from './features/authSlice'
 import { WalletsApi } from './api/WalletsApi'
 import { ProjectsApi } from './api/ProjectsApi'
 import { QuestionaryApi } from './api/QuestionaryApi'
@@ -11,6 +12,7 @@ export const store = configureStore({
     reducer: {
        password: recoveryReducer,
        wallets: walletsSlice,
+       authToken: authSlice,
        [WalletsApi.reducerPath]: WalletsApi.reducer,
        [ProjectsApi.reducerPath]: ProjectsApi.reducer,
        [QuestionaryApi.reducerPath]: QuestionaryApi.reducer,

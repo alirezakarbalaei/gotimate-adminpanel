@@ -1,13 +1,13 @@
-import React from 'react'
 
-const DefaultTooltip = () => {
+
+const DefaultTooltip = ({children, tooltip}) => {
   return (
-<>    
-<div  class="absolute z-10 inline-block px-3 py-2 text-sm font-medium text-black transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip dark:bg-gray-700">
-    Tooltip content
-    <div class="tooltip-arrow" dataPopperArrow></div>
-</div>
-</>
+      <div className='group relative inline-block' >
+        {children}
+    <span className=' absolute w-[300px] h-auto bg-[#eee] rounded-[15px] p-3 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition bottom-full right-full shadow-md mb-2 ' >
+    {tooltip}
+    </span>
+      </div>
   )
 }
 
