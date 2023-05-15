@@ -100,7 +100,7 @@ export const useAuth = (url) => {
           icon: "success",
           title: `Login Successfully!`,
         });
-        setToken(res.data.data.content.access_token);
+        await setToken(res.data.data.content.access_token);
         Cookies.set('access_token',token)
         dispatch(setAuth(true))
         router.push("/dashboard");
