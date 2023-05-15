@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { useGetLastQuestionaryQuery } from "@/redux/api/QuestionaryApi";
 import { RiChat3Line } from "react-icons/ri";
 import DefaultTooltip from "../Tooltips/DefaultTooltip";
+import useUnixTimeConverter from '@/hooks/useUnixTimeConverter'
+import moment from 'moment'
+import useExcerpt from '@/hooks/useExcerpt';
 
 const LastQuestionaries = () => {
   const [isShown, setIsShown] = useState(false);
@@ -13,6 +16,7 @@ const LastQuestionaries = () => {
   } = useGetLastQuestionaryQuery();
   const [data, setData] = useState();
 
+  
   useEffect(() => {
     if (isSuccess) {
       setData(Object.values(lastQuestionaries.data.content));
@@ -85,7 +89,7 @@ const LastQuestionaries = () => {
                 <td className="flex justify-center py-4">
                   <Status status={`${questionary.user_answer_status.status}`} />
                 </td>
-                <td className=" py-4">{questionary.created_at}</td>
+                <td className=" py-4">{moment(questionary.created_at * 1000).format("yyyy/mm/DD hh:MM:ss")}</td>
                 <td className=" py-4">{questionary.description}</td>
                 <td
                   onMouseEnter={() => setIsShown(true)}

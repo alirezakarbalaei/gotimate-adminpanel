@@ -1,5 +1,11 @@
 import NavItem from "./NavItem"
-import {RiDashboardLine,RiLogoutBoxLine} from 'react-icons/ri'
+import {
+  RiFunctionLine,
+  RiLogoutBoxLine, 
+  RiLayoutTop2Line,
+  RiBankLine,
+  RiUserLine
+} from 'react-icons/ri'
 import Cookies from 'js-cookie'
 import { useAuth } from "@/hooks/useAuth"
 
@@ -22,37 +28,25 @@ const {logout} = useAuth()
 <path d="M178.976 22.2653L177.172 20.6246C176.647 21.2809 175.892 21.7731 174.907 22.1341C173.923 22.495 172.971 22.6591 172.02 22.6591C170.445 22.6591 169.099 22.2325 168.016 21.3465C166.901 20.4605 166.277 19.2792 166.146 17.8026H179.928C180.223 14.718 179.6 12.3882 178.058 10.7475C176.515 9.10682 174.448 8.28646 171.823 8.28646C169.362 8.28646 167.36 9.074 165.785 10.6491C164.21 12.2242 163.423 14.2586 163.423 16.6869C163.423 19.2464 164.21 21.3137 165.785 22.856C167.36 24.3982 169.395 25.153 171.954 25.153C173.267 25.153 174.579 24.9233 175.859 24.4311C177.106 23.9388 178.156 23.2169 178.944 22.2653H178.976ZM177.369 15.5384H166.146C166.343 14.0289 166.999 12.8476 168.082 11.9945C169.132 11.1413 170.412 10.7147 171.889 10.7147C173.496 10.7147 174.809 11.1413 175.793 11.9945C176.778 12.8476 177.303 14.0289 177.369 15.5712V15.5384Z" fill="#1F2D3D"/>
 </svg>
       </section>
-      <NavItem mainRoute='/dashboard' menuName='Dashboard' icon={<RiDashboardLine/>} subMenus={false} /> 
-      <NavItem mainRoute='/profile' menuName='Profile' icon={<RiDashboardLine/>} subMenus={[{
-        name:'1',
+      <NavItem mainRoute='/dashboard' menuName='Dashboard' icon={<RiFunctionLine/>} subMenus={false} /> 
+      <NavItem mainRoute='/' menuName='Projects' icon={<RiLayoutTop2Line/>} subMenus={[{
+        name:'Open Projects',
         route:'/'
       },{
-        name:'1',
+        name:'My Projects',
         route:'/'
       },{
-        name:'1',
+        name:'Create Project',
         route:'/'
       }]} /> 
-            <NavItem mainRoute='/' menuName='Projects' icon={<RiDashboardLine/>} subMenus={[{
-        name:'1',
+           <NavItem mainRoute='/' menuName='Financial' icon={<RiBankLine/>} subMenus={[{
+        name:'Wallets',
         route:'/'
       },{
-        name:'1',
-        route:'/'
-      },{
-        name:'1',
+        name:'Reports',
         route:'/'
       }]} /> 
-           <NavItem mainRoute='/' menuName='Financial' icon={<RiDashboardLine/>} subMenus={[{
-        name:'1',
-        route:'/'
-      },{
-        name:'1',
-        route:'/'
-      },{
-        name:'1',
-        route:'/'
-      }]} /> 
+        <NavItem mainRoute='/profile' menuName='Profile' icon={<RiUserLine />} subMenus={false} /> 
       {/* logout btn */}
         <section className={`absolute bottom-0 px-3 cursor-pointer flex-col justify-between rounded-[15px] py-5 my-2`}>
       <div

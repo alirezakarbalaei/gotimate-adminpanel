@@ -64,7 +64,7 @@ const ProjectsExcerpt = () => {
       </section>
       <Swiper
         breakpoints={ProjectsBreakpoints}
-        spaceBetween={1}
+        spaceBetween={10}
         pagination={{
           clickable: true,
         }}

@@ -12,7 +12,7 @@ const Status = ({ status = "pending" }) => {
             borderRadius: "100px",
             height:"100%",
           }}
-          className="rounded-full flex px-2 py-1  text-sm"
+          className="rounded-[25px] flex p-1 px-2  text-[10px]"
         >
         Approved
         </section>
@@ -25,7 +25,7 @@ const Status = ({ status = "pending" }) => {
             background: "rgba(251, 183, 0, 0.05)",
             border: "1px solid rgba(251, 183, 0, 0.5)"
           }}
-          className="rounded-full my-1 px-2 py-1  text-sm "
+          className="rounded-[25px] my-1 p-1 px-2  text-[10px] "
         >
           <span className="text-orange-500 ">Pending</span>
         </section>
@@ -37,7 +37,7 @@ const Status = ({ status = "pending" }) => {
             width: "fit-content",
             background: 'rgba(251, 0, 0, 0.05)'
           }}
-          className="rounded-full my-1 px-2 py-1  text-sm border border-red-300"
+          className="rounded-[25px] my-1 p-1 px-2  text-[10px] border border-red-300"
         >
           <span className="text-red-600 ">Rejected</span>
         </section>

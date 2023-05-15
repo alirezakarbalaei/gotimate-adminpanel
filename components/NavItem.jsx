@@ -30,10 +30,10 @@ const NavItem = ({ menuName, icon, subMenus, mainRoute }) => {
           collapsed: { opacity: 0, height: 0 }
         }}
         transition={{ duration: 0.1 }}
-          className={`flex flex-col pl-8 leading-10 my-2  rounded-[15px]  ${ subOpen && ' bg-[#fafafa]'}  `}
+          className={`flex flex-col pl-8 leading-10 my-2  rounded-[15px]  ${ subOpen && ' bg-[#fafafa]'}`}
         >
           {subMenus!==false && subMenus.map((subMenu,i)=>(
-            <Link href={subMenu.route}>{subMenu.name}</Link>
+            <Link className='text-[12px]' href={subMenu.route}>{subMenu.name}</Link>
           ))}
         </motion.section>
       )}

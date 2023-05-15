@@ -24,6 +24,7 @@ module.exports = {
         bluegot: "#00ACCF",
         darkgot: "#1F2D3D",
         dimgot: "#637381",
+        dimborder: "#cdcccc38"
       },
     },
     fontFamily: {

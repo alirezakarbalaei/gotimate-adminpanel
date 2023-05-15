@@ -40,6 +40,7 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["i18next-browser-languagedetector", "npm:7.0.1"],\
             ["js-cookie", "npm:3.0.5"],\
             ["jwt-decode", "npm:3.1.2"],\
+            ["moment", "npm:2.29.4"],\
             ["next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:13.3.0"],\
             ["postcss", "npm:8.4.21"],\
             ["react", "npm:18.2.0"],\
@@ -1418,6 +1419,7 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
             ["i18next-browser-languagedetector", "npm:7.0.1"],\
             ["js-cookie", "npm:3.0.5"],\
             ["jwt-decode", "npm:3.1.2"],\
+            ["moment", "npm:2.29.4"],\
             ["next", "virtual:8b19dc35c4ad8c6007f32ee6e2207b27a67b9139c5787998fafe5881c305e6cc478203a2cd16567655df0f01817885c6b2b5bb6b7f2f79c6ad6b232de848b3e5#npm:13.3.0"],\
             ["postcss", "npm:8.4.21"],\
             ["react", "npm:18.2.0"],\
@@ -2028,6 +2030,15 @@ function $$SETUP_STATE(hydrateRuntimeState, basePath) {
           "packageLocation": "./.yarn/cache/mkdirp-npm-1.0.4-37f6ef56b9-a96865108c.zip/node_modules/mkdirp/",\
           "packageDependencies": [\
             ["mkdirp", "npm:1.0.4"]\
+          ],\
+          "linkType": "HARD"\
+        }]\
+      ]],\
+      ["moment", [\
+        ["npm:2.29.4", {\
+          "packageLocation": "./.yarn/cache/moment-npm-2.29.4-902943305d-0ec3f9c2bc.zip/node_modules/moment/",\
+          "packageDependencies": [\
+            ["moment", "npm:2.29.4"]\
           ],\
           "linkType": "HARD"\
         }]\

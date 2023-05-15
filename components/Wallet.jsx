@@ -61,9 +61,7 @@ const Wallet = () => {
         modules={[Pagination]}
       >
         <SwiperSlide>
-         
-          
-        <div className="wallet-container h-[171px] flex flex-col justify-around p-6 rounded-[18px]">
+        <div className="wallet-container text-darkgot bg-white h-[171px] flex flex-col justify-around p-6 rounded-[18px]">
             {/* partial blur of card */}
             {/* <div className='wallet-partial text-gotimate' >
             <h1 className='text-2xl font-bold' >Fiat</h1>
@@ -73,9 +71,9 @@ const Wallet = () => {
             {/* top container */}
             <div className="flex justify-between">
               <div className="left-container">
-                <span>{usePriceFormatter(currencies[1].available)}</span>
-                <span className="mx-2 text-dimgot">{currencies[1].symbol}</span>
-                <p className="text-sm text-dimgot">{currencies[1].name}</p> 
+                <span className="text-[24px]" >{usePriceFormatter(currencies[1].available)}</span>
+                <span className="mx-2 text-dimgot uppercase ">{currencies[1].symbol}</span>
+                <p className="text-sm text-dimgot capitalize ">{currencies[1].name}</p> 
               </div>
               <div className="right-container flex items-center">
                 <motion.button
@@ -102,10 +100,12 @@ const Wallet = () => {
                 </motion.button>
               </div>
             </div>
+            {/* separator */}
+            <div className="border-t border-top-[#CDCCCC] " ></div>
             {/* bottom container */}
             <div className="flex justify-between items-center">
               <button>Deposit</button>
-              <button>Withdrawal</button>
+              <button className="text-dimgot" >Withdrawal</button>
               <button>Trade</button>
             </div>
           </> :
@@ -116,9 +116,8 @@ const Wallet = () => {
 
         </SwiperSlide>
 
-        
           <SwiperSlide>
-            <div className="wallet-container h-[171px] flex flex-col justify-around p-6 rounded-[18px]">
+            <div className="wallet-container text-darkgot bg-white h-[171px] flex flex-col justify-around p-6 rounded-[18px]">
             
               {/* partial blur of card */}
           {!isLoading && fiats.length > 0 ? <>
@@ -129,9 +128,9 @@ const Wallet = () => {
               {/* top container */}
               <div className="flex justify-between">
                 <div className="left-container">
-                  <span>{usePriceFormatter(fiats[0].available)}</span>
-                  <span className="mx-2 text-dimgot">{fiats[0].symbol}</span>
-                  <p className="text-sm text-dimgot">{fiats[0].name}</p>
+                  <span className="text-[24px]" >{usePriceFormatter(fiats[0].available)}</span>
+                  <span className="mx-2 text-dimgot uppercase">{fiats[0].symbol}</span>
+                  <p className="text-sm text-dimgot capitalize">{fiats[0].name}</p>
                 </div>
                 <div className="right-container flex items-center">
                   <motion.button
@@ -158,10 +157,12 @@ const Wallet = () => {
                   </motion.button>
                 </div>
               </div>
+                {/* separator */}
+            <div className="border-t border-top-[#CDCCCC] " ></div>
               {/* bottom container */}
               <div className="flex justify-between items-center">
                 <button>Deposit</button>
-                <button>Withdrawal</button>
+                <button className="text-dimgot" >Withdrawal</button>
                 <button>Trade</button>
               </div>
               </>
@@ -174,14 +175,14 @@ const Wallet = () => {
 
        
           <SwiperSlide>
-            <div className="wallet-container h-[171px] flex flex-col justify-around p-6 rounded-[18px]">
+            <div className="wallet-container  text-darkgot  bg-white h-[171px] flex flex-col justify-around p-6 rounded-[18px]">
             {!isLoading && gtm.length > 0 ? <>
               {/* top container */}
               <div className="flex justify-between">
                 <div className="left-container">
-                  <span>{usePriceFormatter(gtm[1].available)}</span>
-                  <span className="mx-2 text-dimgot">{gtm[1].symbol}</span>
-                  <p className="text-sm text-dimgot">{gtm[1].name}</p>
+                  <span className="text-[24px]" >{usePriceFormatter(gtm[1].available)}</span>
+                  <span className="mx-2  text-dimgot uppercase">/ {gtm[1].un_available} {gtm[1].symbol}</span>
+                  <p className="text-sm text-dimgot capitalize">{gtm[1].name}</p>
                 </div>
                 <div className="right-container flex items-center">
                   <motion.button
@@ -208,10 +209,12 @@ const Wallet = () => {
                   </motion.button>
                 </div>
               </div>
+                {/* separator */}
+            <div className="border-t border-top-[#CDCCCC] " ></div>
               {/* bottom container */}
               <div className="flex justify-between items-center">
                 <button>Deposit</button>
-                <button>Withdrawal</button>
+                <button className="text-dimgot" >Withdrawal</button>
                 <button>Trade</button>
               </div>
               </>
