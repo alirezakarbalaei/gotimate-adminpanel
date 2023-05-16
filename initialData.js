@@ -129,8 +129,8 @@ export const initialData = {
         href: "/#",
         icon: (
           <svg
-            width="33"
-            height="37"
+            width="25px"
+            height="25px"
             viewBox="0 0 33 37"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -146,8 +146,8 @@ export const initialData = {
         href: "/#",
         icon: (
           <svg
-            width="34"
-            height="37"
+            width="25px"
+            height="25px"
             viewBox="0 0 34 37"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -163,8 +163,8 @@ export const initialData = {
         href: "/#",
         icon: (
           <svg
-            width="33"
-            height="37"
+            width="25px"
+            height="25px"
             viewBox="0 0 33 37"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"

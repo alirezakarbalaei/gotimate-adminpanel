@@ -70,7 +70,7 @@ section {
     "n c c c c c c c c c c c"
     "n f f f f f f f f f f f";
   grid-template-rows: 90px 1fr;
-  grid-template-columns: minmax(200px,210px) 1fr;
+  grid-template-columns: minmax(auto,204px) 1fr;
 }
 
 @media (max-width: 768px) {

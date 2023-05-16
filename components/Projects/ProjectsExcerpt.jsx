@@ -5,7 +5,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { useGetFilteredProjectsQuery } from "@/redux/api/ProjectsApi";
 import { useState, useEffect } from "react";
-
+import Link from 'next/link'
 
 
 const ProjectsExcerpt = () => {
@@ -34,12 +34,13 @@ const ProjectsExcerpt = () => {
     if (isSuccess) {
       setData(Object.values(filteredProjects.data.content))
     }
-  }, [isLoading]);
+  }, [isSuccess]);
   return (
     <section className="rounded-[25px] w-full p-7 text-darkgot bg-white shadow-lg ">
       {/* top div */}
       <section className="relative flex justify-between items-center">
-        <h1>projects</h1>
+        <h1>Open Projects</h1>
+        <Link href='/projects/open_projects' >
         <button
           type="button"
           className="flex gap-2 items-center  hover:bg-gray-400 px-3 text-[14px] h-[40px] stroke-darkgot hover:stroke-white hover:text-white transition-all rounded-[30px]"
@@ -61,6 +62,7 @@ const ProjectsExcerpt = () => {
             />
           </svg>
         </button>
+        </Link>
       </section>
       <Swiper
         breakpoints={ProjectsBreakpoints}

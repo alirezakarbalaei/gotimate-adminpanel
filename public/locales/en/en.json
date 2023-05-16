@@ -34,6 +34,21 @@
    "notfoundTitle":"404",
    "notfoundSubtitle":"Page not found.",
    "notfoundDescription":"We are developing the product, so it is possible that the page you want will be available after the final realization of the dashboard. please be patient.",
+   
+
+
+   "psPPerproject":"Per project",
+   "psPMaxquestion":"Max questionaries",
+   "psPMinrewards":"Min rewards",
+   "psPStarBtn":"Start with this",
+   "psPMaxquestionary":"Max questions",
+   "psPExpiretime":"Expire time (days)",
+   "psPEasypresentation":"Easy presentation",
+   "psPRealtimereport":"Realtime report",
+   "psPSmartvalidation":"Smart validation",
+   "psPSpecifictarget":"Specific target",
+   
+   
    "0": "success",
    "404": "HTTP Error, 404",
    "400": "HTTP Error, 400",

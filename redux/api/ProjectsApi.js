@@ -21,6 +21,24 @@ export const ProjectsApi = createApi({
         body: {},
       }),
     }),
+    getMyProjects: build.query({
+      query: () => ({
+        method:'POST',
+        url:"/projects/my_projects",
+        body:{}
+      })
+    }),
+    getMyPlans: build.query({
+      query: () => ({
+        method:'POST',
+        url:"/projects/plans",
+        body:{ language: 'en' }
+      })
+    })
   }),
 });
-export const { useGetFilteredProjectsQuery } = ProjectsApi
+export const { 
+  useGetFilteredProjectsQuery, 
+  useGetMyProjectsQuery,
+useGetPlansQuery
+} = ProjectsApi

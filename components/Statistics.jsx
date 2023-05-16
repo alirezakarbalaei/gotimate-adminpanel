@@ -5,7 +5,7 @@ const Statistics = () => {
     <section className="relative flex flex-col md:flex-row gap-7 pb-6" >
       {/* chart one */}
       <section className="flex flex-col flex-1 gap-[10px] max-h-[300px] bg-white shadow-md p-5 rounded-[25px]">
-        <h1 className="text-darkgot text-2xl">Reward Historys</h1>
+        <h1 className="text-darkgot text-2xl">Reward History</h1>
         <p className="text-dimgot text-sm">
         Total rewards you have earned in the last 7 days based on the GTM.
         </p>

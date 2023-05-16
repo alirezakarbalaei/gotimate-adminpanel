@@ -13,7 +13,7 @@ const Navbar = () => {
 const {logout} = useAuth()
 
   return (
-    <div className='dashboard-nav relative py-5 px-3 h  text-[#637381] ' >
+    <div className='dashboard-nav relative py-5 px-3 text-[#637381] ' >
       <section className="logo-container mb-[30px] " >
       <svg width="180" height="37" viewBox="0 0 180 37" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path fillRule="evenodd" clipRule="evenodd" d="M18.2215 5.82285C18.2215 6.62793 17.566 7.27058 16.7681 7.37761C15.1212 7.59851 13.5397 8.19288 12.1475 9.1231C10.3496 10.3244 8.94832 12.0319 8.12083 14.0296C7.29334 16.0274 7.07684 18.2256 7.49868 20.3464C7.92053 22.4672 8.96179 24.4152 10.4908 25.9442C12.0198 27.4732 13.9678 28.5145 16.0886 28.9363C18.2094 29.3582 20.4076 29.1417 22.4054 28.3142C24.4031 27.4867 26.1106 26.0854 27.3119 24.2875C28.2421 22.8953 28.8365 21.3138 29.0574 19.6669C29.1644 18.869 29.8071 18.2135 30.6121 18.2135H34.9853C35.7904 18.2135 36.4491 18.8672 36.3848 19.6697C36.137 22.7604 35.1036 25.7454 33.3721 28.3368C31.3699 31.3333 28.5241 33.6688 25.1946 35.048C21.865 36.4271 18.2013 36.7879 14.6667 36.0849C11.132 35.3818 7.88529 33.6464 5.33697 31.098C2.78864 28.5497 1.05321 25.3029 0.350129 21.7683C-0.352951 18.2337 0.00789503 14.57 1.38704 11.2404C2.76618 7.91087 5.10168 5.06505 8.09819 3.06285C10.6896 1.33135 13.6746 0.298013 16.7653 0.0502438C17.5678 -0.0140905 18.2215 0.644616 18.2215 1.44969V5.82285Z" fill="#1F2D3D"/>
@@ -29,26 +29,26 @@ const {logout} = useAuth()
 </svg>
       </section>
       <NavItem mainRoute='/dashboard' menuName='Dashboard' icon={<RiFunctionLine/>} subMenus={false} /> 
-      <NavItem mainRoute='/' menuName='Projects' icon={<RiLayoutTop2Line/>} subMenus={[{
+      <NavItem mainRoute={false} menuName='Projects' icon={<RiLayoutTop2Line/>} subMenus={[{
         name:'Open Projects',
-        route:'/'
+        route:'/projects/open_projects'
       },{
         name:'My Projects',
-        route:'/'
+        route:'/projects/my_projects'
       },{
         name:'Create Project',
-        route:'/'
+        route:'/projects/create_project'
       }]} /> 
            <NavItem mainRoute='/' menuName='Financial' icon={<RiBankLine/>} subMenus={[{
         name:'Wallets',
-        route:'/'
+        route:'/financial/wallets'
       },{
         name:'Reports',
-        route:'/'
+        route:'/financial/reports'
       }]} /> 
         <NavItem mainRoute='/profile' menuName='Profile' icon={<RiUserLine />} subMenus={false} /> 
       {/* logout btn */}
-        <section className={`absolute bottom-0 px-3 cursor-pointer flex-col justify-between rounded-[15px] py-5 my-2`}>
+        <section className={`fixed bottom-0 px-3 cursor-pointer flex-col justify-between rounded-[15px] py-5 my-2`}>
       <div
         onClick={logout}
         className="flex justify-between items-center pb-2 "
