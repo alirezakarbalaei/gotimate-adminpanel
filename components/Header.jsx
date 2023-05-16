@@ -1,10 +1,18 @@
 import Image from "next/image";
+import { useDispatch, useSelector } from "react-redux";
+import usePriceFormatter from "@/hooks/usePriceFormatter";
+import { AloneLoader } from "./Loaders";
 
 const Header = () => {
+  const gtm = useSelector((state) => state.wallets.gtm);
+
   return (
     <section className="dashboard-header">
       <section className="flex flex-col">
-        <p className="text-darkgot">120,300</p>
+       {gtm.length > 0 ?  <p className="text-darkgot">{usePriceFormatter(gtm[1].available)}</p>
+      :
+      <AloneLoader />
+      }
         <p className="text-dimgot text-sm">GTM Balance</p>
       </section>
       <section className="flex justify-between gap-[27px]">
