@@ -1,27 +1,17 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/dist/query/react';
-import Cookies from 'js-cookie';
+import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
+import { delay, mockLastQuestionariesResponse } from "@/lib/mockData";
 
 export const QuestionaryApi = createApi({
-    reducerPath:'questionaryApi',
-    baseQuery: fetchBaseQuery({
-        baseUrl: process.env.baseUrl,
-        prepareHeaders: (headers) => {
-            const token = Cookies.get('access_token');
-            if (token) {
-              headers.set('Authorization', `Bearer ${token}`);
-            }
-            return headers;
-          },
+  reducerPath: "questionaryApi",
+  baseQuery: fakeBaseQuery(),
+  endpoints: (build) => ({
+    getLastQuestionary: build.query({
+      queryFn: async () => {
+        await delay();
+        return { data: mockLastQuestionariesResponse };
+      },
     }),
-    endpoints: (build) => ({
-        getLastQuestionary: build.query({
-            query: () => ({
-                method:'POST',
-                url: '/projects/dashboard/questionniares',
-                body: {},
-              }),
-        })
-    })
-})
+  }),
+});
 
 export const { useGetLastQuestionaryQuery } = QuestionaryApi;

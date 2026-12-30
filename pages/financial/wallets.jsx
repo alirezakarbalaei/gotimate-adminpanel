@@ -1,9 +1,9 @@
 import React from 'react'
 
-const wallets = () => {
+const Wallets = () => {
   return (
     <div>wallets</div>
   )
 }
 
-export default wallets
+export default Wallets

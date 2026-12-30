@@ -15,7 +15,7 @@ i18n.use(LanguageDetector).use(initReactI18next).init({
 
     },
     lng: 'en',
-    fallbacking: 'en',
+    fallbackLng: 'en',
     interpolation: {
         escapeValue: true
     }

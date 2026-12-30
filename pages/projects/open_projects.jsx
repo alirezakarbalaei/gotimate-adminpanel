@@ -8,7 +8,7 @@ import { Pstatus } from "@/components/Status"
 import Link from 'next/link'
 import {RiSendPlaneFill, RiSettings5Line, RiFileSearchLine} from 'react-icons/ri'
 
-const open_projects = () => {
+const OpenProjects = () => {
   const dispatch = useDispatch()
   const myProjectsState = useSelector(state => state.projects.myProjects)
   const {data: receivedObj = {}, isLoading, isSuccess} = useGetMyProjectsQuery()
@@ -17,12 +17,10 @@ const open_projects = () => {
 
   
   useEffect(() => {
-    if(isSuccess){
-     dispatch(getMyProjects(Object.values(receivedObj.data.content)))
-     console.log('test: ',myProjectsState)
+    if (isSuccess && receivedObj?.data?.content) {
+      dispatch(getMyProjects(Object.values(receivedObj.data.content)));
     }
-    console.log(router.pathname)
-  }, [isSuccess]);
+  }, [isSuccess, receivedObj, dispatch]);
   return (
     <section className="h-screen" >
 
@@ -143,7 +141,7 @@ const open_projects = () => {
              {project.name}
               </td>
               <td className=" py-4">{project.planType}</td>
-              <td className=" py-4 my-auto">{moment(project.created_at * 1000).format("yyyy/mm/DD hh:MM:ss")}</td>
+              <td className=" py-4 my-auto">{moment(project.created_at * 1000).format("YYYY/MM/DD HH:mm:ss")}</td>
               <td className="flex justify-center py-4">
                 {project.total_reward}
               </td>
@@ -171,4 +169,4 @@ const open_projects = () => {
   )
 }
 
-export default open_projects
+export default OpenProjects

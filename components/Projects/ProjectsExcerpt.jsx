@@ -1,6 +1,6 @@
 import { ProjectCard } from ".";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper";
+import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import { useGetFilteredProjectsQuery } from "@/redux/api/ProjectsApi";
@@ -31,10 +31,10 @@ const ProjectsExcerpt = () => {
   };
 
   useEffect(() => {
-    if (isSuccess) {
-      setData(Object.values(filteredProjects.data.content))
+    if (isSuccess && filteredProjects?.data?.content) {
+      setData(Object.values(filteredProjects.data.content));
     }
-  }, [isSuccess]);
+  }, [isSuccess, filteredProjects]);
   return (
     <section className="rounded-[25px] w-full p-7 text-darkgot bg-white shadow-lg ">
       {/* top div */}

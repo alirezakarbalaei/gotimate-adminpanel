@@ -1,26 +1,34 @@
 import Link from "next/link";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import Swal from "sweetalert2";
+import { useRouter } from "next/router";
 
-
-const create_projec_form = () => {
+const CreateProjectForm = () => {
+  const router = useRouter();
   const formik = useFormik({
     initialValues: {
-      email: "",
-      first_name: "",
-      last_name: "",
-      message: "",
+      projectName: "",
+      description: "",
     },
     //form validation
     validationSchema: Yup.object({
-      projectName: Yup.string()
-        .email("Invalid email address.")
-        .required("Emaill is required."),
+      projectName: Yup.string().required("Project name is required."),
       description: Yup.string().required("Please type somthing!"),
     }),
     // submit form
-    onSubmit: (values) => {
-      postData(process.env.contactUs, values);
+    onSubmit: (values, { resetForm }) => {
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Project created successfully!",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+      resetForm();
+      router.push("/projects/my_projects");
     },
   });
   return (
@@ -197,4 +205,4 @@ const create_projec_form = () => {
   );
 };
 
-export default create_projec_form;
+export default CreateProjectForm;

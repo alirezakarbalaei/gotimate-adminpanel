@@ -1,10 +1,10 @@
 import {useState} from 'react';
-import OtpInput from 'react-otp-input';
+import OtpInput from '@/components/OtpInput';
 import { MdDone } from 'react-icons/md'
 import Swal from "sweetalert2";
 import { useTranslation } from 'react-i18next'
 
-const notification = ({status,title,content}) => {
+const Notification = ({status,title,content}) => {
 const { t } = useTranslation()
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
@@ -24,4 +24,4 @@ const { t } = useTranslation()
   )
 }
 
-export default notification
+export default Notification

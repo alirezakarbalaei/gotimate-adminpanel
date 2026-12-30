@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import OtpInput from 'react-otp-input';
+import OtpInput from '@/components/OtpInput';
 
-const errorreport = () => {
+const ErrorReport = () => {
 
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
@@ -122,4 +122,4 @@ const errorreport = () => {
   )
 }
 
-export default errorreport
+export default ErrorReport

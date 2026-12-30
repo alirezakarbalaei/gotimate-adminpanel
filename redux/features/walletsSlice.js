@@ -1,32 +1,32 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
+import {
+  mockWalletCurrencies,
+  mockWalletFiats,
+  mockWalletGtm,
+} from "@/lib/mockData";
 
 const walletsSlice = createSlice({
-  name: 'wallets',
+  name: "wallets",
   initialState: {
-    currencies:{},
-    fiats:{},
-    gtm:{},
+    currencies: mockWalletCurrencies,
+    fiats: mockWalletFiats,
+    gtm: mockWalletGtm,
     isLoading: false,
     error: null,
   },
   reducers: {
     setCurrencies: (state, action) => {
-        state.currencies = action.payload
+      state.currencies = action.payload;
     },
     setFiats: (state, action) => {
-        state.fiats = action.payload
+      state.fiats = action.payload;
     },
     setGtm: (state, action) => {
-        state.gtm = action.payload
-    }
+      state.gtm = action.payload;
+    },
   },
- 
 });
 
-export const {
-    setCurrencies,
-    setFiats,
-    setGtm
-} = walletsSlice.actions
+export const { setCurrencies, setFiats, setGtm } = walletsSlice.actions;
 
 export default walletsSlice.reducer;

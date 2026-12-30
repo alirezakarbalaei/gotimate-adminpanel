@@ -1,29 +1,38 @@
 import Image from "next/image";
-import { useDispatch, useSelector } from "react-redux";
-import usePriceFormatter from "@/hooks/usePriceFormatter";
+import { useSelector } from "react-redux";
+import formatPrice from "@/lib/formatPrice";
 import { AloneLoader } from "./Loaders";
 
 const Header = () => {
   const gtm = useSelector((state) => state.wallets.gtm);
+  const gtmCurrency =
+    gtm.find((currency) => currency.name === "gotimate") ?? gtm[0];
 
   return (
     <section className="dashboard-header">
       <section className="flex flex-col">
-       {gtm.length > 0 ?  <p className="text-darkgot">{usePriceFormatter(gtm[1].available)}</p>
-      :
-      <AloneLoader />
-      }
+        {gtmCurrency ? (
+          <p className="text-darkgot">{formatPrice(gtmCurrency.available)}</p>
+        ) : (
+          <AloneLoader />
+        )}
         <p className="text-dimgot text-sm">GTM Balance</p>
       </section>
       <section className="flex justify-between gap-[27px]">
         <select className="border-none bg-white cursor-pointer rounded-[15px] w-auto duration-300 hover:bg-[#fafafa] focus:outline-none focus:text-gotimate active:border-none">
-          <option defaultValue>
-            EN
+          <option defaultValue>EN</option>
+          <option disabled value="US">
+            US
           </option>
-          <option disabled value="US">US</option>
-          <option disabled value="CA">CA</option>
-          <option disabled value="FR">FR</option>
-          <option disabled value="DE">DE</option>
+          <option disabled value="CA">
+            CA
+          </option>
+          <option disabled value="FR">
+            FR
+          </option>
+          <option disabled value="DE">
+            DE
+          </option>
         </select>
         <button className="flex justify-center items-center">
           <svg
@@ -43,7 +52,7 @@ const Header = () => {
           </svg>
         </button>
         <div className="relative overflow-hidden rounded-full w-[40px] h-[40px]">
-          <Image src="/user.jpg" layout="fill"  alt="user" />
+          <Image src="/user.jpg" fill sizes="40px" alt="user" />
         </div>
       </section>
     </section>

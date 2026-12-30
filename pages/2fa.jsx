@@ -1,15 +1,12 @@
 import {useState} from 'react';
-import OtpInput from 'react-otp-input';
+import OtpInput from '@/components/OtpInput';
 import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next'
-import { useLocalStorage } from '@/hooks/useLocalStorage';
-import handler from './api/hello';
 
-const index = () => {
+const TwoFactorAuth = () => {
   const {loginWith2fa} = useAuth()
   const [twofaToken, setTwofaToken] = useState('');
 const { t } = useTranslation()
-const [tempData, setTempData] = useLocalStorage('_WDfvsdvQhgSXCvdfs')
 
 
 
@@ -26,7 +23,6 @@ const [tempData, setTempData] = useLocalStorage('_WDfvsdvQhgSXCvdfs')
             value={twofaToken}
             onChange={setTwofaToken}
             inputStyle={{
-                border:'none',
                   border:'1px solid #747474',
                   borderRadius:"7px",
                   width: "30px",
@@ -54,4 +50,4 @@ const [tempData, setTempData] = useLocalStorage('_WDfvsdvQhgSXCvdfs')
   )
 }
 
-export default index
+export default TwoFactorAuth

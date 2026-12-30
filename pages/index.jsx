@@ -5,7 +5,7 @@ import i18n from 'i18next';
 import { useRouter } from 'next/router'
 
 
-const index = () => {
+const Home = () => {
   const router = useRouter()
   const [language, setLanguage] = useState('en')
   const { t } = useTranslation()
@@ -30,4 +30,4 @@ const index = () => {
   )
 }
 
-export default index
+export default Home

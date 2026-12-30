@@ -50,7 +50,7 @@ export default function CurveChart() {
     setChartOptions({
       plugins: {
         legend: {
-          display: null
+          display: false
         },
         title: {
           display:true,

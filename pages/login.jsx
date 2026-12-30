@@ -9,7 +9,7 @@ import * as Yup from 'yup'
 import { useAuth } from '@/hooks/useAuth';
 
 
-const login = () => {
+const Login = () => {
   const router = useRouter()
   const { t } = useTranslation()
 const [showPass, setShowPass] = useState(false)
@@ -32,7 +32,7 @@ const handleShowPass = () => {
     ,
     // submit form
     onSubmit : (values) => {
-      authFetch('https://dashboard.gotimate.com/api/users/login', values, 'login')
+      authFetch('', values, 'login')
   }
 })
 
@@ -112,8 +112,8 @@ useEffect(() => {
                 y2="5.19529"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stop-color="#0A5F6B" />
-                <stop offset="1" stop-color="#00BFE9" />
+                <stop stopColor="#0A5F6B" />
+                <stop offset="1" stopColor="#00BFE9" />
               </linearGradient>
             </defs>
           </svg>
@@ -200,7 +200,6 @@ useEffect(() => {
             />
             {/* right input icon */}
           <div
-          onClick={() => handleShowPass()}
               className="
                     inline-flex
                     items-center
@@ -212,7 +211,6 @@ useEffect(() => {
                     w-10
                     text-lg
                     text-gray-400
-                    cursor-pointer
                   "
             >
           {formik.touched.email && formik.errors.email && <MdOutlineErrorOutline className='text-red-500' />}
@@ -323,4 +321,4 @@ useEffect(() => {
   );
 };
 
-export default login;
+export default Login;

@@ -7,7 +7,7 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 import { useAuth } from '@/hooks/useAuth'
 import { useTranslation } from 'react-i18next'
 
-const signup = () => {
+const Signup = () => {
   const { authFetch } = useAuth()
   const { t } = useTranslation()
   const [showPass, setShowPass] = useState(false);
@@ -41,8 +41,15 @@ const signup = () => {
         ,'At least one letter (uppercase or lowercase) and one special char'),
       confirmpassword: Yup.string()
         .required()
-        .oneOf([Yup.ref("password"), null], "Passwords must match"),
-      terms: Yup.array().required("Terms of service must be checked! "),
+        .oneOf([Yup.ref("password")], "Passwords must match"),
+      terms: Yup.mixed().test(
+        "terms",
+        "Terms of service must be checked! ",
+        (value) =>
+          value === true ||
+          value === "checked" ||
+          (Array.isArray(value) && value.length > 0)
+      ),
     }),
     // submit form
     onSubmit: (values) => {
@@ -52,7 +59,7 @@ const signup = () => {
         email: values.email,
         password:values.password
       }
-      authFetch('https://dashboard.gotimate.com/api/users/register', data, 'signup' )
+      authFetch('', data, 'signup' )
     },
   });
 
@@ -124,8 +131,8 @@ const signup = () => {
                 y2="5.19529"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stop-color="#0A5F6B" />
-                <stop offset="1" stop-color="#00BFE9" />
+                <stop stopColor="#0A5F6B" />
+                <stop offset="1" stopColor="#00BFE9" />
               </linearGradient>
             </defs>
           </svg>
@@ -600,4 +607,4 @@ const signup = () => {
   );
 };
 
-export default signup;
+export default Signup;

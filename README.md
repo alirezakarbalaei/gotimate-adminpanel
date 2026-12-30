@@ -1,38 +1,48 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Gotimate Admin Panel
 
-## Getting Started
+Admin dashboard for Gotimate, built with Next.js (Pages Router), React, Redux Toolkit / RTK Query, Tailwind CSS, Formik and Yup.
 
-First, run the development server:
+> **Demo / portfolio mode:** all external Gotimate API calls have been disconnected. Authentication and dashboard data now run entirely on local mock data, so the project works without a backend.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+### Scripts
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+```bash
+npm run dev      # start the development server
+npm run build    # production build
+npm run start    # run the production build
+npm run lint     # run ESLint
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Demo accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Account | Email | Password | Notes |
+| --- | --- | --- | --- |
+| Standard user | `demo@gotimate.com` | `Demo@1234` | Logs straight into the dashboard |
+| 2FA user | `2fa@gotimate.com` | `Demo@1234` | Requires a 6-digit code on `/2fa` (any 6 digits) |
 
-## Learn More
+You can also create a new account on `/signup`. New accounts must be verified on `/emailverification` — any 6-digit code works in mock mode. Password recovery on `/recoverypassword` likewise accepts any 6-digit code after entering a registered email address.
 
-To learn more about Next.js, take a look at the following resources:
+## Mock mode
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Auth & users:** `lib/mockAuth.js` implements register, login, 2FA, email verification and password recovery using `localStorage`. Registered users and the current session are persisted on the client, and the session is stored in the `access_token` cookie.
+- **Dashboard data:** `lib/mockData.js` provides sample wallets, projects, plans and questionnaires. The RTK Query APIs in `redux/api/` return this data with a short artificial delay instead of calling a network backend.
+- **Route protection:** `proxy.js` (Next.js 16's middleware convention) redirects unauthenticated visitors to `/login` and signed-in visitors away from auth pages.
+- **Create project form:** submits locally with a success toast and navigates to the projects list.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `pages/` — application pages (`/dashboard`, `/login`, `/signup`, `/2fa`, `/emailverification`, `/recoverypassword`, `/projects/*`, `/financial/*`, `/profile`)
+- `components/` — layout, header, sidebar, charts, wallet and project widgets
+- `redux/` — store, slices and mock RTK Query APIs
+- `hooks/` — auth, local storage and helper hooks
+- `lib/` — mock auth, mock data and formatting helpers
+- `public/locales/` — English and Persian translation files

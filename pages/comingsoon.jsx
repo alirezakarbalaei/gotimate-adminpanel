@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 
-const comingsoon = () => {
+const ComingSoon = () => {
   const { t } = useTranslation()
     return (
       <section className="h-full w-full flex flex-col items-center justify-center" >
@@ -20,4 +20,4 @@ const comingsoon = () => {
     )
   }
   
-  export default comingsoon
+  export default ComingSoon

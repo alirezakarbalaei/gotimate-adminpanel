@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  token: true
+  token: false,
 };
 
 export const authSlice = createSlice({
@@ -9,13 +9,11 @@ export const authSlice = createSlice({
   initialState,
   reducers: {
     setAuth: (state, action) => {
-        state.token = action.payload
+      state.token = action.payload;
     },
   },
 });
 
-export const {
-    setAuth
-} = authSlice.actions;
+export const { setAuth } = authSlice.actions;
 
 export default authSlice.reducer;

@@ -1,10 +1,10 @@
-FROM node:16-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
-COPY package.json yarn.lock ./
-RUN yarn
+COPY package.json package-lock.json ./
+RUN npm ci
 
 COPY next.config.js ./next.config.js
 
-CMD ["yarn", "dev"]
+CMD ["npm", "run", "dev"]

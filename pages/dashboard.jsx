@@ -4,7 +4,7 @@ import { LastQuestionaries } from '@/components/Questionary'
 import Statistics from '@/components/Statistics'
 
 
-const dashboard = () => {
+const Dashboard = () => {
 
   return (
     <>
@@ -16,4 +16,4 @@ const dashboard = () => {
   )
 }
 
-export default dashboard
+export default Dashboard

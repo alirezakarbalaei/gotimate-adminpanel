@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-const index = ({status,title,content}) => {
+const NotFound = ({status,title,content}) => {
 const { t } = useTranslation()
   return (
     <section className="w-screen flex justify-center items-center h-screen acc_background">
@@ -22,4 +22,4 @@ const { t } = useTranslation()
   )
 }
 
-export default index
+export default NotFound

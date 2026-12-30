@@ -1,44 +1,38 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
-import Cookies from "js-cookie";
+import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
+import {
+  delay,
+  mockFilteredProjectsResponse,
+  mockMyProjectsResponse,
+  mockPlansResponse,
+} from "@/lib/mockData";
 
 export const ProjectsApi = createApi({
   reducerPath: "projectsApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: process.env.baseUrl,
-    prepareHeaders: (headers) => {
-      const token = Cookies.get("access_token");
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery: fakeBaseQuery(),
   endpoints: (build) => ({
     getFilteredProjects: build.query({
-      query: () => ({
-        method: "POST",
-        url: "/projects/dashboard/projects",
-        body: {},
-      }),
+      queryFn: async () => {
+        await delay();
+        return { data: mockFilteredProjectsResponse };
+      },
     }),
     getMyProjects: build.query({
-      query: () => ({
-        method:'POST',
-        url:"/projects/my_projects",
-        body:{}
-      })
+      queryFn: async () => {
+        await delay();
+        return { data: mockMyProjectsResponse };
+      },
     }),
     getMyPlans: build.query({
-      query: () => ({
-        method:'POST',
-        url:"/projects/plans",
-        body:{ language: 'en' }
-      })
-    })
+      queryFn: async () => {
+        await delay();
+        return { data: mockPlansResponse };
+      },
+    }),
   }),
 });
-export const { 
-  useGetFilteredProjectsQuery, 
+
+export const {
+  useGetFilteredProjectsQuery,
   useGetMyProjectsQuery,
-useGetPlansQuery
-} = ProjectsApi
+  useGetMyPlansQuery,
+} = ProjectsApi;

@@ -1,27 +1,17 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/dist/query/react';
-import Cookies from 'js-cookie';
+import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
+import { delay, mockWalletsResponse } from "@/lib/mockData";
 
 export const WalletsApi = createApi({
-    reducerPath:'walletsApi',
-    baseQuery: fetchBaseQuery({
-        baseUrl: process.env.baseUrl,
-        prepareHeaders: (headers) => {
-            const token = Cookies.get('access_token');
-            if (token) {
-              headers.set('Authorization', `Bearer ${token}`);
-            }
-            return headers;
-          },
+  reducerPath: "walletsApi",
+  baseQuery: fakeBaseQuery(),
+  endpoints: (build) => ({
+    getWallets: build.query({
+      queryFn: async () => {
+        await delay();
+        return { data: mockWalletsResponse };
+      },
     }),
-    endpoints: (build) => ({
-        getWallets: build.query({
-            query: () => ({
-                method:'POST',
-                url: '/financials/wallets/balance',
-                body: { type: 'all' },
-              }),
-        })
-    })
-})
+  }),
+});
 
 export const { useGetWalletsQuery } = WalletsApi;

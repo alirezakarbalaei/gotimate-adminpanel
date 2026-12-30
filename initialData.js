@@ -54,7 +54,7 @@ export const initialData = {
       </svg>
     ),
     popularSvg:<svg width="130" height="130" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g clip-path="url(#clip0_513_4049)">
+    <g clipPath="url(#clip0_513_4049)">
     <path d="M105.022 123.877C104.603 126.024 97.763 127.582 97.763 127.582L97.6032 101.982L104.887 102.027L105.022 123.877Z" fill="#05697E"/>
     <path d="M105.022 123.877C104.603 126.024 97.763 127.582 97.763 127.582L97.6032 101.982L104.887 102.027L105.022 123.877Z" fill="url(#paint0_linear_513_4049)"/>
     <path d="M6.13785 25.0687C3.25736 26.0023 3.5643 32.5824 3.5643 32.5824L21.3646 32.6908L21.3163 25.1608L6.13785 25.0687Z" fill="#05697E"/>
@@ -70,54 +70,54 @@ export const initialData = {
     </g>
     <defs>
     <linearGradient id="paint0_linear_513_4049" x1="103.135" y1="131.84" x2="100.749" y2="106.406" gradientUnits="userSpaceOnUse">
-    <stop stop-opacity="0"/>
-    <stop offset="0.66" stop-opacity="0.5"/>
+    <stop stopOpacity="0"/>
+    <stop offset="0.66" stopOpacity="0.5"/>
     </linearGradient>
     <linearGradient id="paint1_linear_513_4049" x1="15.1873" y1="43.3479" x2="13.4791" y2="23.5673" gradientUnits="userSpaceOnUse">
-    <stop stop-opacity="0"/>
-    <stop offset="0.66" stop-opacity="0.5"/>
+    <stop stopOpacity="0"/>
+    <stop offset="0.66" stopOpacity="0.5"/>
     </linearGradient>
     <linearGradient id="paint2_linear_513_4049" x1="6.44609" y1="25.1861" x2="6.2536" y2="24.9367" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#ED1C24"/>
-    <stop offset="0.06" stop-color="#EF3F47"/>
-    <stop offset="0.14" stop-color="#F26770"/>
-    <stop offset="0.18" stop-color="#F37780"/>
-    <stop offset="0.22" stop-color="#F1545D"/>
-    <stop offset="0.27" stop-color="#EE2C34"/>
-    <stop offset="0.29" stop-color="#ED1C24"/>
-    <stop offset="0.42" stop-color="#DD1B22"/>
-    <stop offset="0.68" stop-color="#B2171C"/>
-    <stop offset="1" stop-color="#751113"/>
+    <stop stopColor="#ED1C24"/>
+    <stop offset="0.06" stopColor="#EF3F47"/>
+    <stop offset="0.14" stopColor="#F26770"/>
+    <stop offset="0.18" stopColor="#F37780"/>
+    <stop offset="0.22" stopColor="#F1545D"/>
+    <stop offset="0.27" stopColor="#EE2C34"/>
+    <stop offset="0.29" stopColor="#ED1C24"/>
+    <stop offset="0.42" stopColor="#DD1B22"/>
+    <stop offset="0.68" stopColor="#B2171C"/>
+    <stop offset="1" stopColor="#751113"/>
     </linearGradient>
     <linearGradient id="paint3_linear_513_4049" x1="53.152" y1="-0.429069" x2="58.2128" y2="143.211" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FFFCFC" stop-opacity="0.0243923"/>
-    <stop offset="0.24" stop-color="white" stop-opacity="0.5"/>
-    <stop offset="0.385417" stop-color="#FDEBED" stop-opacity="0.143914"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
+    <stop stopColor="#FFFCFC" stopOpacity="0.0243923"/>
+    <stop offset="0.24" stopColor="white" stopOpacity="0.5"/>
+    <stop offset="0.385417" stopColor="#FDEBED" stopOpacity="0.143914"/>
+    <stop offset="1" stopColor="white" stopOpacity="0"/>
     </linearGradient>
     <linearGradient id="paint4_linear_513_4049" x1="105.103" y1="123.819" x2="104.912" y2="123.571" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#ED1C24"/>
-    <stop offset="0.06" stop-color="#EF3F47"/>
-    <stop offset="0.14" stop-color="#F26770"/>
-    <stop offset="0.18" stop-color="#F37780"/>
-    <stop offset="0.22" stop-color="#F1545D"/>
-    <stop offset="0.27" stop-color="#EE2C34"/>
-    <stop offset="0.29" stop-color="#ED1C24"/>
-    <stop offset="0.42" stop-color="#DD1B22"/>
-    <stop offset="0.68" stop-color="#B2171C"/>
-    <stop offset="1" stop-color="#751113"/>
+    <stop stopColor="#ED1C24"/>
+    <stop offset="0.06" stopColor="#EF3F47"/>
+    <stop offset="0.14" stopColor="#F26770"/>
+    <stop offset="0.18" stopColor="#F37780"/>
+    <stop offset="0.22" stopColor="#F1545D"/>
+    <stop offset="0.27" stopColor="#EE2C34"/>
+    <stop offset="0.29" stopColor="#ED1C24"/>
+    <stop offset="0.42" stopColor="#DD1B22"/>
+    <stop offset="0.68" stopColor="#B2171C"/>
+    <stop offset="1" stopColor="#751113"/>
     </linearGradient>
     <linearGradient id="paint5_linear_513_4049" x1="88.1981" y1="-14.8036" x2="15.2356" y2="175.873" gradientUnits="userSpaceOnUse">
-    <stop offset="0.0260417" stop-color="white" stop-opacity="0"/>
-    <stop offset="0.3125" stop-color="white"/>
-    <stop offset="0.364583" stop-color="white" stop-opacity="0.160584"/>
-    <stop offset="0.96875" stop-color="white" stop-opacity="0"/>
+    <stop offset="0.0260417" stopColor="white" stopOpacity="0"/>
+    <stop offset="0.3125" stopColor="white"/>
+    <stop offset="0.364583" stopColor="white" stopOpacity="0.160584"/>
+    <stop offset="0.96875" stopColor="white" stopOpacity="0"/>
     </linearGradient>
     <linearGradient id="paint6_linear_513_4049" x1="88.1981" y1="-14.8036" x2="15.2356" y2="175.873" gradientUnits="userSpaceOnUse">
-    <stop offset="0.0260417" stop-color="white" stop-opacity="0"/>
-    <stop offset="0.3125" stop-color="white"/>
-    <stop offset="0.364583" stop-color="white" stop-opacity="0.160584"/>
-    <stop offset="0.96875" stop-color="white" stop-opacity="0"/>
+    <stop offset="0.0260417" stopColor="white" stopOpacity="0"/>
+    <stop offset="0.3125" stopColor="white"/>
+    <stop offset="0.364583" stopColor="white" stopOpacity="0.160584"/>
+    <stop offset="0.96875" stopColor="white" stopOpacity="0"/>
     </linearGradient>
     <clipPath id="clip0_513_4049">
     <rect width="41.4497" height="140.347" fill="white" transform="translate(0.475342 30.2938) rotate(-45)"/>
@@ -200,16 +200,16 @@ export const initialData = {
       ],
     },
     buttonsRoute:{
-      login:process.env.loginRoute,
-      signup:process.env.signupRoute,
-      starthere:process.env.signupRoute,
+      login:"/login",
+      signup:"/signup",
+      starthere:"/signup",
       learnabout:'',
       morequestions:'/faq',
       havequestion:'/contactus',
-      letsstart:process.env.signupRoute,
-      createaccount:process.env.signupRoute,
+      letsstart:"/signup",
+      createaccount:"/signup",
       partnership:'/partnership',
-      startwiththis:process.env.signupRoute,
+      startwiththis:"/signup",
       about:'/aboutus',
       contactus:'/contactus',
       faq:'/faq',

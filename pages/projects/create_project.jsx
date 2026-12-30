@@ -1,36 +1,14 @@
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { useFormik } from "formik";
-import * as Yup from "yup";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import { Pagination } from "swiper";
+import { Pagination } from "swiper/modules";
 import PlanCard from "@/components/Projects/PlanCard";
-import axios from "axios";
+import { useGetMyPlansQuery } from "@/redux/api/ProjectsApi";
 
-const create_project = () => {
-  const [plans, setPlans] = useState([]);
-  const formik = useFormik({
-    initialValues: {
-      email: "",
-      first_name: "",
-      last_name: "",
-      message: "",
-    },
-    //form validation
-    validationSchema: Yup.object({
-      projectName: Yup.string()
-        .email("Invalid email address.")
-        .required("Emaill is required."),
-      description: Yup.string().required("Please type somthing!"),
-    }),
-    // submit form
-    onSubmit: (values) => {
-      postData(process.env.contactUs, values);
-    },
-  });
+const CreateProject = () => {
+  const { data: plansResponse } = useGetMyPlansQuery();
+  const plans = plansResponse?.data?.content ?? [];
 
   const plansBreakpoints = {
     640: {
@@ -46,18 +24,6 @@ const create_project = () => {
       slidesPerView: 3,
     },
   };
-
-  useEffect(() => {
-    axios
-      .post(
-        "http://gotimate.com/api/projects/plans",
-        JSON.stringify({ language: "en" }),
-        { headers: { "Content-Type": "application/json" } }
-      )
-      .then((res) => {
-        setPlans(res.data.data.content);
-      });
-  }, [plans]);
 
   return (
     <section className="h-screen" >
@@ -181,4 +147,4 @@ const create_project = () => {
   );
 };
 
-export default create_project;
+export default CreateProject;
