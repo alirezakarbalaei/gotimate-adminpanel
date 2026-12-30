@@ -1,6 +1,6 @@
 # Gotimate Admin Panel
 
-Admin dashboard for Gotimate, built with Next.js (Pages Router), React, Redux Toolkit / RTK Query, Tailwind CSS, Formik and Yup.
+Admin dashboard for Gotimate, built with Next.js (App Router), TypeScript, React, Redux Toolkit / RTK Query, Tailwind CSS, Formik and Yup.
 
 > **Demo / portfolio mode:** all external Gotimate API calls have been disconnected. Authentication and dashboard data now run entirely on local mock data, so the project works without a backend.
 
@@ -33,16 +33,16 @@ You can also create a new account on `/signup`. New accounts must be verified on
 
 ## Mock mode
 
-- **Auth & users:** `lib/mockAuth.js` implements register, login, 2FA, email verification and password recovery using `localStorage`. Registered users and the current session are persisted on the client, and the session is stored in the `access_token` cookie.
-- **Dashboard data:** `lib/mockData.js` provides sample wallets, projects, plans and questionnaires. The RTK Query APIs in `redux/api/` return this data with a short artificial delay instead of calling a network backend.
-- **Route protection:** `proxy.js` (Next.js 16's middleware convention) redirects unauthenticated visitors to `/login` and signed-in visitors away from auth pages.
+- **Auth & users:** `lib/mockAuth.ts` implements register, login, 2FA, email verification and password recovery using `localStorage`. Registered users and the current session are persisted on the client, and the session is stored in the `access_token` cookie.
+- **Dashboard data:** `lib/mockData.ts` provides sample wallets, projects, plans and questionnaires. The RTK Query APIs in `redux/api/` return this data with a short artificial delay instead of calling a network backend.
+- **Route protection:** `proxy.ts` (Next.js 16's proxy convention) redirects unauthenticated visitors to `/login` and signed-in visitors away from auth pages.
 - **Create project form:** submits locally with a success toast and navigates to the projects list.
 
 ## Project structure
 
-- `pages/` — application pages (`/dashboard`, `/login`, `/signup`, `/2fa`, `/emailverification`, `/recoverypassword`, `/projects/*`, `/financial/*`, `/profile`)
+- `app/` — App Router pages and layouts (`/dashboard`, `/login`, `/signup`, `/2fa`, `/emailverification`, `/recoverypassword`, `/projects/*`, `/financial/*`, `/profile`)
 - `components/` — layout, header, sidebar, charts, wallet and project widgets
 - `redux/` — store, slices and mock RTK Query APIs
 - `hooks/` — auth, local storage and helper hooks
-- `lib/` — mock auth, mock data and formatting helpers
+- `lib/` — mock auth, mock data, shared types and formatting helpers
 - `public/locales/` — English and Persian translation files
